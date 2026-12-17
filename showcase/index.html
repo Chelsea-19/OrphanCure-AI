@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrphanCure · Evidence explorer</title>
+<meta name="description" content="Audit 50 paired biomedical agent runs, inspect the cited evidence and compare proxy labels.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><span class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="21" cy="16" r="7" fill="none" stroke="#0e8d7b" stroke-width="3"/></svg>OrphanCure</span><span class="sub">Research tools &nbsp; / &nbsp; 01</span><a href="https://github.com/Chelsea-19/OrphanCure-AI/blob/main/docs/audit.md">Methods</a><a href="https://github.com/Chelsea-19/OrphanCure-AI">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><div class="kicker">Biomedical agents &nbsp; / &nbsp; Frozen evaluation</div>
+<h1>What does the citation support?</h1><p>Compare two agent reports for the same drug and disease. Inspect each claim against its source.</p></div>
+<a class="download" href="audit.json" download>Download data ↓</a></div>
+<section class="results" aria-label="Benchmark results" id="metrics"></section>
+<details class="method"><summary>How to read the comparison</summary><div id="explain"></div></details>
+<div class="layout">
+<aside>
+<h2>Case index <span id="count"></span></h2>
+<input id="find" type="search" placeholder="Search drug, disease or ID" aria-label="Search cases">
+<select id="filter" aria-label="Filter cases"><option value="all">All pairs</option><option value="pilot">Abstract review</option><option value="diff">Different predictions</option><option value="partial">Incomplete runs</option><option value="empty">Complete with zero claims</option><option value="both">Both have claims</option></select>
+<div id="list"></div>
+</aside>
+<article id="detail" aria-live="polite"></article>
+</div>
+<footer>Research only. Recorded model outputs can contain errors. No medical advice or clinical validation. <a href="blind.json" download>Masked review packet ↓</a> <a href="manifest.json">Input hashes</a></footer>
+</main></body></html>

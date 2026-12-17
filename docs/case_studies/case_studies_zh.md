@@ -1,3 +1,5 @@
+> **Historical snapshot.** The legacy unsupported rate conflated unchecked claims with missing support. Claims of improved faithfulness based on that rate are withdrawn. See the [current audit](../audit.md) and [evidence explorer](https://chelsea-19.github.io/OrphanCure-AI/).
+
 # OrphanCure Case Studies 中文面试说明
 
 ## 为什么选择这些案例

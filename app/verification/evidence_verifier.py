@@ -39,7 +39,7 @@ class EvidenceVerifier:
 
         for claim in self.state.draft_claims:
             total_claims += 1
-            claim = self._verify_claim(claim)
+            claim = self._verify_claim(claim.model_copy(deep=True))
             verified_claims.append(claim)
 
             if claim.verification_status == VerificationStatus.VERIFIED:
@@ -119,6 +119,10 @@ class EvidenceVerifier:
             pe.verification_error = "Abstract not available for verification"
             return VerificationStatus.PARTIALLY_VERIFIED
 
+        if not norm_snippet:
+            pe.verification_error = "No comparable snippet text"
+            return VerificationStatus.UNVERIFIED
+
         if norm_snippet in norm_abstract:
             return VerificationStatus.VERIFIED
 
@@ -139,14 +143,17 @@ class EvidenceVerifier:
         if not report or "error" in report:
             return
 
-        if total > 0 and verified == 0:
-            report["conclusion"] = "Unlikely"
+        if not verified:
+            report["conclusion"] = "Insufficient evidence"
             report["overall_confidence"] = "Low"
-            report.setdefault("risk_flags", []).append("ALL evidence verification failed")
+            reason = "No fully traceable claims" if total else "No claims generated"
+            flags = report.setdefault("risk_flags", [])
+            if reason not in flags:
+                flags.append(reason)
 
         # Add verification summary to report
         report["verification_summary"] = {
             "total_claims": total,
             "fully_verified": verified,
-            "status": "Passed" if verified == total else ("Partial" if verified > 0 else "Failed")
+            "status": "No claims" if not total else ("Passed" if verified == total else ("Partial" if verified else "Unresolved"))
         }

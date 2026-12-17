@@ -30,7 +30,7 @@ class QualityGate:
         self.llm = llm
         self.settings = settings
 
-    def evaluate_and_act(self) -> str:
+    def evaluate_and_act(self, *, verify_citations: bool = True) -> str:
         """
         Check scorecard, run verification, decide finalize vs. rerun.
 
@@ -38,12 +38,12 @@ class QualityGate:
         """
         scorecard = self.state.scorecard
 
-        # Always run verification first
-        verifier = EvidenceVerifier(self.state)
-        verifier.verify_all()
-
-        # Re-score citation validity after verification
-        self._update_citation_score(scorecard)
+        if verify_citations:
+            EvidenceVerifier(self.state).verify_all()
+            self._update_citation_score(scorecard)
+        else:
+            self.state.verified_claims = []
+            self.state.log("QualityGate", "Skipped quote checks. Retained draft citation score.")
 
         decision = scorecard.make_decision(self.settings.quality_threshold)
 
@@ -106,7 +106,11 @@ class QualityGate:
 
     def _execute_targeted_rerun(self, target_agents: List[str]) -> None:
         """Re-execute only the weak agents."""
-        for agent_name in target_agents:
+        # A refreshed retrieval invalidates the old synthesis. Execute dependencies once, in order.
+        plan = list(dict.fromkeys(target_agents))
+        if "MechanismAgent" in plan or "LiteratureAgent" in plan:
+            plan = [a for a in ("MechanismAgent", "LiteratureAgent") if a in plan] + ["SynthesisCriticAgent"]
+        for agent_name in plan:
             self.state.log("QualityGate", f"Re-running {agent_name}")
 
             if agent_name == "MechanismAgent":
@@ -118,5 +122,6 @@ class QualityGate:
                 agent.execute()
 
             elif agent_name == "SynthesisCriticAgent":
+                self.state.verified_claims = []
                 agent = SynthesisCriticAgent(self.state, self.llm, self.settings)
                 agent.execute()

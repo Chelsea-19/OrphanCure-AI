@@ -87,7 +87,9 @@ def test_normalization_extracts_claim_and_evidence_metrics(tmp_path):
     assert list(row.keys()) == list(FULL_PIPELINE_COLUMNS)
     assert row["n_claims"] == 2
     assert row["n_verified_claims"] == 1
-    assert row["n_unsupported_claims"] == 1
+    assert row["n_unsupported_claims"] == 0
+    assert row["unsupported_claim_rate"] is None
+    assert row["n_unverified_claims"] == 1
     assert row["citation_verified_rate"] == 0.5
     assert row["n_pmids_used"] == 2
 
@@ -100,7 +102,7 @@ def test_claim_verification_counts():
             {"verification_status": "UNVERIFIED"},
         ]
     )
-    assert counts == (3, 1, 1)
+    assert counts == (3, 1, 0)
 
 
 def test_full_pipeline_metrics_calculation():
@@ -147,6 +149,7 @@ def test_full_pipeline_metrics_calculation():
 
 
 def test_ablation_suite_reads_full_pipeline_outputs(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     unified = pd.DataFrame(
         [
             {

@@ -109,8 +109,8 @@ def scaling_row(
         "triage_abstention": triage.get("abstention_rate"),
         "triage_accuracy_on_covered": triage.get("accuracy_on_covered_cases"),
         "citation_verified_rate": metrics.get("citation_verified_rate"),
-        "unsupported_claim_rate": metrics.get("unsupported_claim_rate"),
-        "no_verifier_unsupported_claim_rate": no_verifier.get("unsupported_claim_rate"),
+        "unsupported_claim_rate": metrics.get("unsupported_claim_rate") if metrics.get("claim_schema") == "v2" else None,
+        "no_verifier_unsupported_claim_rate": no_verifier.get("unsupported_claim_rate") if no_verifier.get("claim_schema") == "v2" else None,
         "mean_runtime_seconds": metrics.get("mean_runtime_seconds"),
         "notes": metrics.get("notes", "Completed full-agent run; metrics remain research-support only."),
     }

@@ -1,0 +1,68 @@
+{
+  "bothClaims": 25,
+  "exactP": 1,
+  "full": {
+    "all": {
+      "correct": 21,
+      "f1": 0.5333333333333333,
+      "fn": 12,
+      "fp": 9,
+      "n": 42,
+      "tn": 9,
+      "tp": 12
+    },
+    "cited": 59,
+    "claims": 62,
+    "empty": 16,
+    "paired": {
+      "correct": 21,
+      "f1": 0.5454545454545454,
+      "fn": 12,
+      "fp": 8,
+      "n": 41,
+      "tn": 9,
+      "tp": 12
+    },
+    "partial": 8,
+    "trace": {
+      "PARTIALLY_VERIFIED": 7,
+      "UNVERIFIED": 7,
+      "VERIFIED": 48
+    },
+    "withClaims": 26
+  },
+  "joint": 41,
+  "no_verifier": {
+    "all": {
+      "correct": 20,
+      "f1": 0.5531914893617021,
+      "fn": 11,
+      "fp": 10,
+      "n": 41,
+      "tn": 7,
+      "tp": 13
+    },
+    "cited": 62,
+    "claims": 66,
+    "empty": 15,
+    "paired": {
+      "correct": 20,
+      "f1": 0.5531914893617021,
+      "fn": 11,
+      "fp": 10,
+      "n": 41,
+      "tn": 7,
+      "tp": 13
+    },
+    "partial": 9,
+    "trace": {
+      "SKIPPED": 66
+    },
+    "withClaims": 26
+  },
+  "total": 50,
+  "wins": [
+    2,
+    1
+  ]
+}

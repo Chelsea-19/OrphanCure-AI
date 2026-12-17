@@ -66,7 +66,7 @@ class Pipeline:
     # Wave 2: Literature + Synthesis + Quality
     # ------------------------------------------------------------------
 
-    def run_wave2(self) -> None:
+    def run_wave2(self, *, verify_citations: bool = True) -> None:
         """Literature retrieval → synthesis → quality gate loop."""
         self.state.log("Pipeline", "=== Wave 2: Literature + Synthesis + Quality Gate ===")
 
@@ -94,7 +94,7 @@ class Pipeline:
 
             max_iterations = self.settings.max_reruns + 1
             for iteration in range(max_iterations):
-                result = gate.evaluate_and_act()
+                result = gate.evaluate_and_act(verify_citations=verify_citations)
 
                 if result in ("finalized", "max_reruns_reached"):
                     break
@@ -111,8 +111,8 @@ class Pipeline:
     # Full run (when entities auto-resolve)
     # ------------------------------------------------------------------
 
-    def run_full(self) -> None:
+    def run_full(self, *, verify_citations: bool = True) -> None:
         """Execute both waves sequentially (for auto-resolved entities)."""
         self.run_wave1()
         if self.state.stage == "analysis":
-            self.run_wave2()
+            self.run_wave2(verify_citations=verify_citations)

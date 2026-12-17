@@ -162,8 +162,6 @@ def build_inventory(data: dict[str, pd.DataFrame], args: argparse.Namespace) -> 
 def recommend_case_type(row: pd.Series, no_verifier: dict[str, Any], full_correct: bool) -> str:
     if row.get("status") == "partial_success":
         return "partial_success_error_analysis"
-    if to_float(no_verifier.get("unsupported_claim_rate")) > to_float(row.get("unsupported_claim_rate")):
-        return "verifier_effect"
     if row.get("expected_label") == "positive" and full_correct:
         return "correct_positive"
     if row.get("expected_label") == "negative_or_failed" and full_correct:
@@ -240,20 +238,8 @@ def select_first(inventory: pd.DataFrame, case_type: str, query: str, exclude: s
 
 def select_verifier_effect(inventory: pd.DataFrame, no_verifier: pd.DataFrame, exclude: set[str] | None = None) -> tuple[str, dict[str, Any], str]:
     exclude = exclude or set()
-    merged = inventory.merge(
-        no_verifier[["pair_id", "unsupported_claim_rate", "n_unsupported_claims"]].rename(
-            columns={"unsupported_claim_rate": "no_verifier_unsupported_claim_rate", "n_unsupported_claims": "no_verifier_unsupported_claims"}
-        ),
-        on="pair_id",
-        how="left",
-    )
-    merged["effect"] = pd.to_numeric(merged["no_verifier_unsupported_claim_rate"], errors="coerce").fillna(0) - pd.to_numeric(merged["unsupported_claim_rate"], errors="coerce").fillna(0)
-    candidates = merged.query('full_status == "completed" and effect > 0 and has_full_report == True').copy()
-    candidates = candidates[~candidates["pair_id"].astype(str).isin(exclude)]
-    if candidates.empty:
-        return select_first(inventory, "verifier_effect", 'full_status == "completed" and has_full_report == True', exclude)
-    candidates["_score"] = candidates["effect"] * 100 + pd.to_numeric(candidates["n_verified_claims"], errors="coerce").fillna(0)
-    return "verifier_effect", candidates.sort_values("_score", ascending=False).iloc[0].drop(labels=["_score"]).to_dict(), "Shows lower unsupported-claim rate in full mode than no_verifier."
+    eligible = inventory[inventory["pair_id"].isin(no_verifier["pair_id"])]
+    return select_first(eligible, "verifier_effect", 'full_status == "completed" and has_full_report == True', exclude)
 
 
 def render_case_markdown(row: pd.Series, data: dict[str, pd.DataFrame], args: argparse.Namespace) -> str:
@@ -346,9 +332,8 @@ PrimeKG connectivity is mechanism support only and does not prove efficacy.
 
 - claims: {fmt(row['n_claims'])}
 - verified claims: {fmt(row['n_verified_claims'])}
-- unsupported claims: {fmt(row['n_unsupported_claims'])}
+- semantic support review pending
 - citation verified rate: {fmt(row['citation_verified_rate'])}
-- unsupported claim rate: {fmt(row['unsupported_claim_rate'])}
 
 Claim examples:
 
@@ -398,7 +383,7 @@ They are manually reviewable research artifacts, not clinical recommendations.
 ## What These Cases Demonstrate
 
 - Evidence provenance can be inspected across PubMed, Open Targets, PrimeKG, and generated claims.
-- The verifier reduces unsupported claims compared with `no_verifier`.
+- Trace checks show quote matches. Historical bypass rates cannot measure semantic support.
 - Incorrect and partial-success cases are useful for understanding limitations.
 
 ## What These Cases Do Not Demonstrate
@@ -433,9 +418,7 @@ verification status。
 
 ## 面试中怎么讲 verifier effect
 
-可以说：`no_verifier` 的 unsupported claim rate 明显更高，而 full mode 会把 claim 和
-retrieved PubMed abstracts 做 citation verification。这个模块不一定提高 repoDB label
-accuracy，但可以提高 report faithfulness，降低 unsupported claims。
+旧版关闭核验时，主张默认标记为未核验。该状态不能说明引用不支持主张。核对原文时需要另外判断研究对象、结局和证据强度。
 
 ## 为什么 full pipeline accuracy 不高
 

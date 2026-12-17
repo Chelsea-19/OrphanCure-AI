@@ -22,7 +22,7 @@ from app.evaluation.unified_benchmark import (
     classification_metrics,
 )
 from app.models.entities import Entity
-from app.models.evidence import VerificationStatus
+from app.evaluation.claim_metrics import measure_claims
 from app.models.state import UnifiedRunState
 
 
@@ -44,11 +44,7 @@ FULL_PIPELINE_COLUMNS = (
     "predicted_label",
     "confidence_score",
     "final_assessment",
-    "n_claims",
-    "n_verified_claims",
-    "n_unsupported_claims",
-    "citation_verified_rate",
-    "unsupported_claim_rate",
+    *measure_claims([]),
     "n_pmids_used",
     "n_opentargets_evidence_items",
     "n_graph_paths_used",
@@ -61,7 +57,7 @@ FULL_PIPELINE_COLUMNS = (
 )
 
 TODO_STATUS = "TODO_NOT_RUN"
-COMPLETED_STATUSES = {"completed", "success", "partial_success"}
+COMPLETED_STATUSES = {"completed", "success"}
 LLM_REQUIRED_MODES = {
     "full",
     "no_verifier",
@@ -250,17 +246,7 @@ def _run_current_orphancure_pipeline(pair: dict[str, Any], mode: str, *, use_cac
 
     pipeline = Pipeline(state, llm, settings)
     if mode == "no_verifier":
-        from app.agents.literature import LiteratureAgent
-        from app.agents.mechanism import MechanismAgent
-        from app.agents.synthesis_critic import SynthesisCriticAgent
-
-        pipeline.run_wave1()
-        if state.stage == "analysis":
-            if not state.common_targets and not state.drug_data:
-                MechanismAgent(state, llm, settings).execute()
-            LiteratureAgent(state, llm, settings).execute()
-            SynthesisCriticAgent(state, llm, settings).execute()
-            state.stage = "results"
+        pipeline.run_full(verify_citations=False)
     elif mode == "no_graph_features":
         pipeline.run_wave1()
         state.common_targets = []
@@ -316,9 +302,7 @@ def normalize_full_pipeline_output(
     pair_dict = dict(pair)
     state = raw_output.get("state", {}) if isinstance(raw_output, dict) else {}
     claims = _claims_from_raw(raw_output)
-    n_claims, n_verified, n_unsupported = claim_verification_counts(claims)
-    citation_rate = n_verified / n_claims if n_claims else None
-    unsupported_rate = n_unsupported / n_claims if n_claims else None
+    measurements = measure_claims(claims, skipped=mode == "no_verifier")
     status = str(raw_output.get("status", "completed"))
     return _complete_row(
         pair_dict,
@@ -326,11 +310,7 @@ def normalize_full_pipeline_output(
         predicted_label=raw_output.get("predicted_label", ""),
         confidence_score=raw_output.get("confidence_score"),
         final_assessment=raw_output.get("final_assessment", raw_output.get("conclusion", "")),
-        n_claims=n_claims,
-        n_verified_claims=n_verified,
-        n_unsupported_claims=n_unsupported,
-        citation_verified_rate=citation_rate,
-        unsupported_claim_rate=unsupported_rate,
+        **measurements,
         n_pmids_used=len(_pmids_from_raw(raw_output)),
         n_opentargets_evidence_items=_count_state_list(state, "common_targets"),
         n_graph_paths_used=int(raw_output.get("n_graph_paths_used") or _count_state_list(state, "mechanism_evidence")),
@@ -376,21 +356,17 @@ def todo_result_row(
 
 def claim_verification_counts(claims: list[dict[str, Any]]) -> tuple[int, int, int]:
     """Count claim verification statuses from normalized or Pydantic-like dicts."""
-    n_claims = len(claims)
-    verified = 0
-    unsupported = 0
-    for claim in claims:
-        status = str(claim.get("verification_status", "")).upper()
-        if status == VerificationStatus.VERIFIED.value:
-            verified += 1
-        if status in {"UNVERIFIED", "UNSUPPORTED", "CONTRADICTED"}:
-            unsupported += 1
-    return n_claims, verified, unsupported
+    m = measure_claims(claims)
+    return m["n_claims"], m["n_verified_claims"], m["n_unsupported_claims"]
 
 
 def summarize_full_pipeline_results(results: pd.DataFrame, mode: str) -> dict[str, Any]:
     """Compute label, report faithfulness, evidence usage, and runtime metrics."""
     completed = results[results["status"].isin(COMPLETED_STATUSES)].copy()
+    # A v1 CSV conflated missing checks with unsupported claims. Never pool it.
+    if "claim_schema" not in completed or not completed["claim_schema"].eq("v2").all():
+        completed["unsupported_claim_rate"] = None
+        completed["n_unsupported_claims"] = None
     label_rows = completed[
         completed["expected_label"].isin([POSITIVE_LABEL, NEGATIVE_LABEL])
         & completed["predicted_label"].isin([POSITIVE_LABEL, NEGATIVE_LABEL])
@@ -405,10 +381,19 @@ def summarize_full_pipeline_results(results: pd.DataFrame, mode: str) -> dict[st
     metrics.update(
         {
             "benchmark": "full_pipeline",
+            "claim_schema": "v2",
             "mode": mode,
             "status": "completed" if len(completed) else TODO_STATUS,
             "n_evaluated_pairs": int(len(label_rows)),
             "n_skipped_pairs": int(total - len(label_rows)),
+            "n_completed": len(completed),
+            "n_zero_claims": int(completed["n_claims"].eq(0).sum()) if "n_claims" in completed else None,
+            "n_abstentions": len(completed) - len(label_rows),
+            "claim_counts": {
+                k: int(completed[k].sum()) for k in measure_claims([])
+                if k.startswith("n_") and k in completed and completed[k].notna().any()
+            },
+            "citation_coverage": _mean_or_none(completed, "citation_coverage"),
             "mean_n_claims": _mean_or_none(completed, "n_claims"),
             "mean_n_verified_claims": _mean_or_none(completed, "n_verified_claims"),
             "mean_n_unsupported_claims": _mean_or_none(completed, "n_unsupported_claims"),
@@ -457,16 +442,18 @@ def write_claim_verification_summary(output_dir: str | Path, results: pd.DataFra
             {
                 "pair_id": row.get("pair_id"),
                 "mode": row.get("mode"),
-                "n_claims": row.get("n_claims"),
-                "n_verified_claims": row.get("n_verified_claims"),
-                "n_unsupported_claims": row.get("n_unsupported_claims"),
-                "citation_verified_rate": row.get("citation_verified_rate"),
-                "unsupported_claim_rate": row.get("unsupported_claim_rate"),
+                **{k: row.get(k) for k in measure_claims([])},
                 "status": row.get("status"),
                 "notes": row.get("notes"),
             }
         )
-    pd.DataFrame(rows).to_csv(out / "claim_verification_summary.csv", index=False)
+    dest = out / "claim_verification_summary.csv"
+    current = pd.DataFrame(rows)
+    if dest.exists() and not current.empty:
+        previous = pd.read_csv(dest)
+        previous = previous[~previous["mode"].isin(current["mode"])]
+        current = pd.concat([previous, current], ignore_index=True)
+    current.to_csv(dest, index=False)
 
 
 def full_pipeline_summary_table(metrics: dict[str, Any]) -> str:

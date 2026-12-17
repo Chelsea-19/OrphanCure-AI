@@ -1,3 +1,5 @@
+> **Historical snapshot.** The legacy unsupported rate conflated unchecked claims with missing support. Claims of improved faithfulness based on that rate are withdrawn. See the [current audit](../audit.md) and [evidence explorer](https://chelsea-19.github.io/OrphanCure-AI/).
+
 # Theophylline - Asthma
 
 ## 1. Case Metadata

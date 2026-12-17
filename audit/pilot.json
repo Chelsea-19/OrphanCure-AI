@@ -1,0 +1,8 @@
+{
+  "51debb2d2a": ["41346006", "SUPPORTED", "The abstract states this in its background. The observed survival in a single cohort cannot establish a comparative effect."],
+  "60946be99e": ["29516155", "INDETERMINATE", "The abstract describes one small series with stability or progression. It does not document objective responses or multiple independent series."],
+  "9e34da3e7e": ["36305673", "SUPPORTED", "The objective explicitly gives this background. The retrospective cohort itself has no untreated comparator."],
+  "c8e7b9d56b": ["35346827", "INDETERMINATE", "The abstract studies resistant cell lines. It assumes a treatment context but does not directly document routine use in patients."],
+  "c9522be847": ["35346827", "INDETERMINATE", "Cell-line sensitivity changed with an intervention. A change in gene expression alone does not identify the causal target."],
+  "ee57ff2c02": ["29516155", "SUPPORTED", "The authors cautiously suggest a possibility based on seven cases. The uncontrolled series cannot demonstrate efficacy."]
+}

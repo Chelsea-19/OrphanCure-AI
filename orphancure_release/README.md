@@ -1,3 +1,5 @@
+> **Historical snapshot.** The legacy unsupported rate conflated unchecked claims with missing support. Claims of improved faithfulness based on that rate are withdrawn. See the [current audit](../docs/audit.md) and [evidence explorer](https://chelsea-19.github.io/OrphanCure-AI/).
+
 # OrphanCure
 
 **A benchmark-driven research demo for rare-disease drug repurposing evidence assessment.**

@@ -52,6 +52,9 @@ def correctness_type(row: pd.Series | dict[str, Any]) -> str:
 def load_diagnostic_frame(results_path: Path, unified_path: Path) -> pd.DataFrame:
     """Load full-agent results and join existing structured evidence features."""
     results = pd.read_csv(results_path)
+    if "claim_schema" not in results:
+        results["claim_schema"] = "legacy"
+    results.loc[results.claim_schema != "v2", ["unsupported_claim_rate", "n_unsupported_claims"]] = None
     unified = pd.read_csv(unified_path)
     feature_cols = [
         "pair_id",
@@ -327,6 +330,8 @@ def triage_classification(
     out.loc[(score >= high_threshold) & (safety >= 0.45) & (unsupported <= 0.25), "triage_label"] = "likely_supported"
     out.loc[(score <= low_threshold) | (safety <= 0.10), "triage_label"] = "insufficient_or_negative"
 
+    if "status" in out:
+        out.loc[~out.status.isin(["completed", "success"]), "triage_label"] = "uncertain_mixed"
     covered = out[out["triage_label"] != "uncertain_mixed"].copy()
     metric_rows = covered[covered["expected_label"].isin(VALID_LABELS)].copy()
     metric_rows["triage_predicted_label"] = metric_rows["triage_label"].map(
