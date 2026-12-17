@@ -40,6 +40,12 @@ class SynthesisCriticAgent(BaseAgent):
             self.log("Cannot synthesise — entities not resolved", "ERROR")
             return
 
+        # A failed retry must never inherit claims or a passing score from the last draft.
+        self.state.draft_claims = []
+        self.state.verified_claims = []
+        self.state.final_report = {}
+        self.state.scorecard = QualityScorecard.create_default()
+
         # 1. Generate claims via LLM
         raw_report = self._call_synthesis_llm()
 

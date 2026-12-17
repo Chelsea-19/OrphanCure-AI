@@ -70,7 +70,7 @@ def test_refresh_sources_then_synthesize_once():
     order = []
     with patch("app.orchestrator.quality_gate.LiteratureAgent.execute", side_effect=lambda: order.append("read")), \
          patch("app.orchestrator.quality_gate.SynthesisCriticAgent.execute", side_effect=lambda: order.append("write")):
-        gate._execute_targeted_rerun(["SynthesisCriticAgent", "LiteratureAgent"])
+        gate._execute_targeted_rerun(gate._rerun_plan(["SynthesisCriticAgent", "LiteratureAgent"]))
     assert order == ["read", "write"]
 
 
@@ -93,3 +93,17 @@ def test_invalid_id_fails_before_report_access(tmp_path):
     (tmp_path / "per_pair_results_full.csv").write_text(csv[0] + "\n../outside," + csv[1].split(",", 1)[1])
     with pytest.raises(ValueError, match="Invalid"):
         read_arm(tmp_path, "full", {})
+
+
+def test_failed_resynthesis_does_not_reuse_stale_claims():
+    from app.agents.synthesis_critic import SynthesisCriticAgent
+    from app.models.entities import Entity
+
+    state = UnifiedRunState(draft_claims=[Claim()], verified_claims=[Claim()],
+                            drug_entity=Entity(id="1", name="D", entity_type="drug", source_method="auto"),
+                            disease_entity=Entity(id="2", name="X", entity_type="disease", source_method="auto"))
+    agent = SynthesisCriticAgent(state, None, Settings())
+    with patch.object(agent, "_call_synthesis_llm", return_value={"error": "offline"}):
+        agent.execute()
+    assert state.final_report == {"error": "offline"}
+    assert not state.draft_claims and not state.verified_claims

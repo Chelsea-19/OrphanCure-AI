@@ -75,6 +75,16 @@ def show_table(path: Path, cols: list[str] | None = None, limit: int | None = No
 
 def main() -> None:
     st.set_page_config(page_title="OrphanCure Research Demo", layout="wide")
+    st.title("OrphanCure")
+    st.write("The current evidence explorer includes all 50 pairs, original reports and source links.")
+    st.link_button("Open evidence explorer", "https://chelsea-19.github.io/OrphanCure-AI/", type="primary")
+    st.info("Correction: legacy reports counted skipped citation checks as unsupported claims. "
+            "The earlier comparison cannot establish a reduction in hallucinations.")
+    st.warning(DISCLAIMER)
+
+
+def render_archive() -> None:
+    """Historical UI for reproducing bundled release views only."""
     demo_mode = os.getenv("DEMO_MODE", "true").strip().lower() != "false"
 
     st.title("OrphanCure")
@@ -114,7 +124,6 @@ def main() -> None:
                 ("repoDB pairs", "200", "Balanced benchmark: 100 positive and 100 negative_or_failed."),
                 ("Scaled cohort", "50", "Selected full-agent cohort with 25 positive and 25 negative_or_failed rows."),
                 ("Full 50 F1", "0.5333", "Original full-agent score, not clinical validation."),
-                ("Verifier effect", "1.0 -> 0.1090", "Unsupported claim rate in no_verifier vs full mode on 50 pairs."),
             ]
         )
         show_figure("orphancure_pipeline.png", "Pipeline architecture")
@@ -195,7 +204,6 @@ def main() -> None:
                 ("20 selected", "20", None),
                 ("20 completed", "16", "4 partial_success, 0 failed."),
                 ("20 original F1", "0.4000", None),
-                ("20 unsupported", "0.0625", "Full verifier mode unsupported claim rate."),
             ]
         )
         metric_row(
@@ -238,7 +246,6 @@ def main() -> None:
         )
         show_figure("scaling_f1_comparison.png", "Scaling F1 comparison")
         show_figure("scaling_roc_auc_comparison.png", "Scaling ROC-AUC comparison")
-        show_figure("scaling_verifier_effect.png", "Scaling verifier effect")
         show_figure("scaling_triage_coverage_accuracy.png", "Triage coverage and accuracy")
 
     with tabs[6]:

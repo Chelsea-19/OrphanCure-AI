@@ -134,6 +134,16 @@ def render_image(path: Path, caption: str) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="OrphanCure Research Demo", layout="wide")
+    st.title("OrphanCure")
+    st.write("The current evidence explorer includes all 50 pairs, original reports and source links.")
+    st.link_button("Open evidence explorer", "https://chelsea-19.github.io/OrphanCure-AI/", type="primary")
+    st.info("Correction: legacy reports counted skipped citation checks as unsupported claims. "
+            "The earlier comparison cannot establish a reduction in hallucinations.")
+    st.warning(DISCLAIMER)
+
+
+def render_archive() -> None:
+    """Historical UI for reproducing bundled release views only."""
     demo_mode = os.getenv("DEMO_MODE", "true").strip().lower() != "false"
 
     st.title("OrphanCure")
@@ -304,8 +314,6 @@ def main() -> None:
                 "best_score_F1",
                 "triage_coverage",
                 "triage_accuracy_on_covered",
-                "unsupported_claim_rate",
-                "no_verifier_unsupported_claim_rate",
                 "notes",
             ]
             if col in scaling.columns
@@ -314,7 +322,6 @@ def main() -> None:
         render_image(FIGURES_DIR / "scaling_f1_comparison.png", "Scaling F1 comparison")
         render_image(FIGURES_DIR / "scaling_roc_auc_comparison.png", "Scaling ROC-AUC comparison")
         render_image(FIGURES_DIR / "scaling_triage_coverage_accuracy.png", "Scaling triage coverage and accuracy")
-        render_image(FIGURES_DIR / "scaling_verifier_effect.png", "Scaling verifier effect")
         st.write(
             "The current public-safe bundle may show 50/100 rows as TODO_NOT_RUN. "
             "That means selected cohorts exist, but real full-agent reports were not "

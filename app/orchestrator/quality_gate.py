@@ -60,24 +60,26 @@ class QualityGate:
             )
             return "max_reruns_reached"
 
+        # Record the actual dependency order, including any downstream resynthesis.
+        plan = self._rerun_plan(scorecard.rerun_targets)
         # Targeted rerun
         self.state.log(
             "QualityGate",
             f"Quality below threshold ({scorecard.overall_score:.2f}) — triggering rerun for: "
-            f"{', '.join(scorecard.rerun_targets)}",
+            f"{', '.join(plan)}",
             "WARN"
         )
 
         rerun_record = RerunRecord(
             rerun_id=uuid.uuid4().hex[:8],
             reason=f"Score {scorecard.overall_score:.2f} < {self.settings.quality_threshold}",
-            target_agents=scorecard.rerun_targets,
+            target_agents=plan,
             weak_dimensions=scorecard.weak_dimensions,
             timestamp=datetime.now(timezone.utc).isoformat(),
         )
         self.state.rerun_history.append(rerun_record)
 
-        self._execute_targeted_rerun(scorecard.rerun_targets)
+        self._execute_targeted_rerun(plan)
         return "rerun"
 
     def _update_citation_score(self, scorecard: QualityScorecard) -> None:
@@ -104,12 +106,16 @@ class QualityGate:
             f"{verified} verified, {partial} partial out of {total}"
         )
 
-    def _execute_targeted_rerun(self, target_agents: List[str]) -> None:
+    @staticmethod
+    def _rerun_plan(target_agents: List[str]) -> List[str]:
         """Re-execute only the weak agents."""
         # A refreshed retrieval invalidates the old synthesis. Execute dependencies once, in order.
         plan = list(dict.fromkeys(target_agents))
         if "MechanismAgent" in plan or "LiteratureAgent" in plan:
             plan = [a for a in ("MechanismAgent", "LiteratureAgent") if a in plan] + ["SynthesisCriticAgent"]
+        return plan or ["SynthesisCriticAgent"]
+
+    def _execute_targeted_rerun(self, plan: List[str]) -> None:
         for agent_name in plan:
             self.state.log("QualityGate", f"Re-running {agent_name}")
 
