@@ -1,0 +1,14 @@
+{
+  "1": {
+    "pmid": "1",
+    "statement": "The item was blue."
+  },
+  "2": {
+    "pmid": "2",
+    "statement": "The item was tall."
+  },
+  "3": {
+    "pmid": "3",
+    "statement": "The item was round."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "reviewer": "synthetic/B",
+  "answers": {
+    "1": {
+      "fingerprint": "acf8927a0d0fdef4ca13c27b0614211d3b777173301095402794d5a3cffe45bd",
+      "decision": {
+        "label": "SUPPORTED",
+        "scope": "DIRECT",
+        "quote": "The item was blue."
+      }
+    },
+    "2": {
+      "fingerprint": "e036d5a116bed1d2afbc250a71e47ac25fb2a29e0380ee5aa693068fd02a3288",
+      "decision": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND",
+        "quote": "A tall item was recorded in the background."
+      }
+    }
+  }
+}
