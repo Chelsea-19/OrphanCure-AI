@@ -1,6 +1,6 @@
 # Evidence audit protocol
 
-[Explorer](https://chelsea-19.github.io/OrphanCure-AI/) · [Frozen inputs](https://github.com/Chelsea-19/OrphanCure-AI/tree/f0d7fd63b517a88cfcddb8b14456b8bb7c72f30e/eval_results/full_pipeline_scaled_50) · [Audit data](../audit/summary.json)
+[Explorer](https://orphancure-ai.web.app/) · [Frozen inputs](https://github.com/Chelsea-19/OrphanCure-AI/tree/f0d7fd63b517a88cfcddb8b14456b8bb7c72f30e/eval_results/full_pipeline_scaled_50) · [Audit data](../audit/summary.json)
 
 ## What is measured?
 
@@ -48,4 +48,4 @@ Run `python -m scripts.build_audit` from the repository root. CI compares the in
 
 The public surface contains only a static projection of previously published records. It accepts no uploads or patient prompts and makes no calls to a model. The case hash stays in the browser. `health.json` records build identity, input revision and coverage. It reports static availability only. `audit.json` provides the same data as the interactive page.
 
-GitHub Pages publishes on successful main builds. To deploy the same tested bundle to a configured Google Cloud project with Firebase Hosting, run `firebase deploy --only hosting --project orphancure-ai` after building. The CLI login stays outside the repository. Verify that both origins serve the same health revision and run `node showcase/smoke.cjs` with `SITE_URL` set to each origin. Reverting the code and rebuilding restores an earlier release.
+The [primary deployment](https://orphancure-ai.web.app/) uses Firebase Hosting in Google Cloud project `orphancure-ai`. The [GitHub Pages mirror](https://chelsea-19.github.io/OrphanCure-AI/) publishes on successful main builds. To publish the same tested bundle to Firebase, run `firebase deploy --only hosting --project orphancure-ai` after building. The CLI login stays outside the repository. Compare [primary health](https://orphancure-ai.web.app/health.json) and [mirror health](https://chelsea-19.github.io/OrphanCure-AI/health.json) for the same release revision and run `node showcase/smoke.cjs` with `SITE_URL` set to each origin. Reverting the code and rebuilding restores an earlier release.

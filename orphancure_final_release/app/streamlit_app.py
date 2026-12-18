@@ -77,7 +77,7 @@ def main() -> None:
     st.set_page_config(page_title="OrphanCure Research Demo", layout="wide")
     st.title("OrphanCure")
     st.write("The current evidence explorer includes all 50 pairs, original reports and source links.")
-    st.link_button("Open evidence explorer", "https://chelsea-19.github.io/OrphanCure-AI/", type="primary")
+    st.link_button("Open evidence explorer", "https://orphancure-ai.web.app/", type="primary")
     st.info("Correction: legacy reports counted skipped citation checks as unsupported claims. "
             "The earlier comparison cannot establish a reduction in hallucinations.")
     st.warning(DISCLAIMER)

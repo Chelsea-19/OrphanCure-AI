@@ -1,10 +1,10 @@
 # OrphanCure AI
 
-[**Explore the evidence**](https://chelsea-19.github.io/OrphanCure-AI/) · [Evaluation protocol](docs/audit.md) · [Machine-readable results](audit/summary.json) · [CI](https://github.com/Chelsea-19/OrphanCure-AI/actions)
+[**Explore the evidence**](https://orphancure-ai.web.app/) · [GitHub Pages mirror](https://chelsea-19.github.io/OrphanCure-AI/) · [Evaluation protocol](docs/audit.md) · [Machine-readable results](audit/summary.json) · [CI](https://github.com/Chelsea-19/OrphanCure-AI/actions)
 
 **Can we tell when a biomedical agent has enough evidence to answer?** OrphanCure links generated claims to PubMed records and separates three questions. Did a quote match? Does the abstract support the statement? Did the prediction agree with a historical repoDB label?
 
-Try the [source match](https://chelsea-19.github.io/OrphanCure-AI/#repodb_0f3a4d1dcb0d3feb/full), [evidence gap](https://chelsea-19.github.io/OrphanCure-AI/#repodb_3ab2a1d014ffd529/full) or [incomplete run](https://chelsea-19.github.io/OrphanCure-AI/#repodb_1f67590639394d16/full). Switch arms, inspect a claim, then follow its PMID or open the original report. The explorer replays frozen outputs without a model key.
+Try the [source match](https://orphancure-ai.web.app/#repodb_0f3a4d1dcb0d3feb/full), [evidence gap](https://orphancure-ai.web.app/#repodb_3ab2a1d014ffd529/full) or [incomplete run](https://orphancure-ai.web.app/#repodb_1f67590639394d16/full). Switch arms, inspect a claim, then follow its PMID or open the original report. The explorer runs on Google Cloud with Firebase Hosting and replays frozen outputs without a model key. [Check the deployed version](https://orphancure-ai.web.app/health.json).
 
 ## What the comparison shows
 
