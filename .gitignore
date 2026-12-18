@@ -51,6 +51,7 @@ coverage.xml
 logs/
 tmp/
 cache/
+private_cache/
 .ipynb_checkpoints/
 *.log
 
