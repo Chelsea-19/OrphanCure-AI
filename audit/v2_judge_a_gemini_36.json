@@ -1,0 +1,1347 @@
+{
+  "disclaimer": "Model-assisted evaluation (v2 hardened protocol) using independent LLMs paired with deterministic quote verification. This is NOT independent human expert or clinical validation.",
+  "evaluation_mode": "MODEL_ASSISTED_LLM_JUDGE_V2",
+  "first_pass_rows": {
+    "1a6add05b8c3": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "237df655a5c37325ace95866ab3b0df8da9e011f832d99daadcc1334857dc74a",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        0,
+        188
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "2d406c354e76": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "151753e8c5ade80142c3fc1a142846652a4328e6175f2ff7f1642528f6c7f013",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        169
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "32650def1dbf": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4bda4dd2e91ea4d33796c32f214973b7c5afb0f919a868ce49837fa7ac7e9f79",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        377,
+        537
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "3747892d3a72": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "7cc8053d44d9bac0509776b3d5ad4f170a483e92cbb17dbe63b94efdad34f586",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        126,
+        207
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "3b0f8cc49ad1": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f1c01dcb2d42ef43643406857965e242a1762de5fc49e641822f8cc7dcb3f2f6",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        131
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "444f6d71360f": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "0f0b25b2b3defbfa7dd6ffa311dde5ff61c856252155c595653b67a9491b8915",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        1303,
+        1461
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "4630c7a37f56": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "08485973062f981c3072ff6c88abf39894b200364c93e1b69fb8eded1ce6122c",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        1689,
+        1924
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "4f9cb7014b43": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "945e9a7b6a9b2e36d7e72b25cd928534b2165d8605517ab00c4d35b982c59fd8",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        12,
+        169
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "5402391eb635": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9c9fd1aa3e4007fea3023010252040161865f084612ddd63bedd075c279ec5ba",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        743,
+        1179
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "5c60a516f816": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "d98780ea83bc4df1598f8ae3ddb6398caabd301fb2c9e7ffbfbe81f474c5db52",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        12,
+        176
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "64d5998c435d": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "8d136d5e8d08ad69fe3870f42fa8cd352d94a042459e99404aea8f7fd1f1e9e4",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        383,
+        598
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "660b2c55928a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "fe1bb4b784317fb0735ebcf018424f1d872f6aba481ef33bf638025cad395ccc",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        520,
+        657
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "6ad11674e139": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "964d83cebbf13d08bd2065e9e7fbd14e87b9627cf0012be85a4f22a9dc0477cc",
+      "label": "UNSUPPORTED",
+      "quote_status": "NO_SUPPORTING_QUOTE",
+      "scope": "UNCLEAR",
+      "span": null,
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "729801482fda": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "515f8a5e66b60508d7309d58e03642c0e76417a74f025ef7e7d3eee7f32dc272",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        2605,
+        2769
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "738b134fa5f2": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f89435b6201d6aea672cde245f86c1c4e4047c2a7b3f601021ae7ea9d3acde00",
+      "label": "CONTRADICTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        1091,
+        1319
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "7452774ebcfc": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "5b7e3a7b6a0ee9a1fafeb7ef9dabe2e5772392a2f41c84082a7a75685c6edc77",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        215
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "768ff7112a67": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f1c01dcb2d42ef43643406857965e242a1762de5fc49e641822f8cc7dcb3f2f6",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        131
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "91e2d198228c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "7891d054e7f6bda0db81ca4bd5e284fe46acd66e753693dafa83089e9f62cb88",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        372,
+        520
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "a8a83dff17e7": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        111
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "aadd6fbd8a09": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "317323f38e535dade86c42090f6417da53dd6b769673d1c8fe23e06351433538",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        599,
+        860
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ad275eca2da0": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "b1ba146dcf88daf001f02324976a27004ac8bcfec7d73934a4d32a5451b4ed7a",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        126,
+        384
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ad77bd300a3c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "785f9beb1543edf73ed2e3362e0fc8ffee4ced7691111df71036d921af1ffd12",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        1795,
+        1924
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "aeeeb0809a8a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "598e0cf6b6184f04ccbe197bb148d9d9b06e2b77122b9fc20feb32b5bee5d526",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        337,
+        520
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "b64eaf7670d4": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4b4d65a67902235a593e612f2f3e0b038337de289d4959c30687c39e5dcb8b96",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        340
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "c1bafe91350c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "aacdbff07a116dada43211053340e7c38a773c14862c8b9ccf00bf1466eb1eae",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        974,
+        1179
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "c82521a28b0a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        111
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "d2fda1356d22": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "3fc06a6525ae930a95ebaaae3632ca9c7cba57cc2955af62423a15cda0d1419f",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        340
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "d3b31627948a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "2219a94e2dc4340f4d90102c195be610f96f2a788792b2e50232459226f691c3",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        877,
+        1044
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "da4a631bac70": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "eb082c856693694f4046c98df07cbf194abb50b5522ac295a00267fd5625b03b",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        898,
+        955
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "da524e1f86dd": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "ef529370c48edcdd886c9bcd5bebee3b99fa1edec8719d18faf5b301983a6d17",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        2605,
+        2769
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "db72fbfb5636": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "fe1bb4b784317fb0735ebcf018424f1d872f6aba481ef33bf638025cad395ccc",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "DIRECT",
+      "span": [
+        520,
+        657
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "dbe76d491b47": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "0b85eaffcf659254de5080e8095fbd75c39f780637cf2c023c652782576c496c",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        101
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ef620ab4fd10": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4693bba306048ec7b8e71a1bd46a90836f7417cd23c73173889f0affa2245ee4",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        298
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "f70eebfcdffe": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "5b7e3a7b6a0ee9a1fafeb7ef9dabe2e5772392a2f41c84082a7a75685c6edc77",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        215
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "f9e92bf862d3": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "66f34a1984d219f89e244b9d4f0bd868f3fe8d3d8a3d8d3ccc37b1ca22d92d14",
+      "label": "UNSUPPORTED",
+      "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+      "scope": "NARROWER",
+      "span": [
+        440,
+        636
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ff080cec31e8": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "8331f8f4d3cb424034ce9579d04b0c1b811d3a273531c970af9c0332b77352de",
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        101
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    }
+  },
+  "human_expert_validation": false,
+  "prompt_version": "hardened_judge_v2.0",
+  "reviewer": "gemini/gemini-3.5-flash-lite",
+  "rows": {
+    "1a6add05b8c3": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "237df655a5c37325ace95866ab3b0df8da9e011f832d99daadcc1334857dc74a",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        0,
+        188
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "2d406c354e76": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "151753e8c5ade80142c3fc1a142846652a4328e6175f2ff7f1642528f6c7f013",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        169
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "32650def1dbf": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4bda4dd2e91ea4d33796c32f214973b7c5afb0f919a868ce49837fa7ac7e9f79",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        377,
+        537
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "3747892d3a72": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "7cc8053d44d9bac0509776b3d5ad4f170a483e92cbb17dbe63b94efdad34f586",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        126,
+        207
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "3b0f8cc49ad1": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f1c01dcb2d42ef43643406857965e242a1762de5fc49e641822f8cc7dcb3f2f6",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        131
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "444f6d71360f": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "0f0b25b2b3defbfa7dd6ffa311dde5ff61c856252155c595653b67a9491b8915",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        1303,
+        1461
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "4630c7a37f56": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "08485973062f981c3072ff6c88abf39894b200364c93e1b69fb8eded1ce6122c",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        1689,
+        1924
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "4f9cb7014b43": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "945e9a7b6a9b2e36d7e72b25cd928534b2165d8605517ab00c4d35b982c59fd8",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        12,
+        169
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "5402391eb635": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9c9fd1aa3e4007fea3023010252040161865f084612ddd63bedd075c279ec5ba",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        743,
+        1179
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "5c60a516f816": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "d98780ea83bc4df1598f8ae3ddb6398caabd301fb2c9e7ffbfbe81f474c5db52",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        12,
+        176
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "64d5998c435d": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "8d136d5e8d08ad69fe3870f42fa8cd352d94a042459e99404aea8f7fd1f1e9e4",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        383,
+        598
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "660b2c55928a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "fe1bb4b784317fb0735ebcf018424f1d872f6aba481ef33bf638025cad395ccc",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        520,
+        657
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "6ad11674e139": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "964d83cebbf13d08bd2065e9e7fbd14e87b9627cf0012be85a4f22a9dc0477cc",
+      "first_pass_failure_category": null,
+      "label": "UNSUPPORTED",
+      "quote_status": "NO_SUPPORTING_QUOTE",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "UNCLEAR",
+      "span": null,
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "729801482fda": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "515f8a5e66b60508d7309d58e03642c0e76417a74f025ef7e7d3eee7f32dc272",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        2605,
+        2769
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "738b134fa5f2": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f89435b6201d6aea672cde245f86c1c4e4047c2a7b3f601021ae7ea9d3acde00",
+      "first_pass_failure_category": null,
+      "label": "CONTRADICTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        1091,
+        1319
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "7452774ebcfc": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "5b7e3a7b6a0ee9a1fafeb7ef9dabe2e5772392a2f41c84082a7a75685c6edc77",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        215
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "768ff7112a67": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "f1c01dcb2d42ef43643406857965e242a1762de5fc49e641822f8cc7dcb3f2f6",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        131
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "91e2d198228c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "7891d054e7f6bda0db81ca4bd5e284fe46acd66e753693dafa83089e9f62cb88",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        372,
+        520
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "a8a83dff17e7": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        111
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "aadd6fbd8a09": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "317323f38e535dade86c42090f6417da53dd6b769673d1c8fe23e06351433538",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        599,
+        860
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ad275eca2da0": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "b1ba146dcf88daf001f02324976a27004ac8bcfec7d73934a4d32a5451b4ed7a",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        126,
+        384
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ad77bd300a3c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "785f9beb1543edf73ed2e3362e0fc8ffee4ced7691111df71036d921af1ffd12",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        1795,
+        1924
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "aeeeb0809a8a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "598e0cf6b6184f04ccbe197bb148d9d9b06e2b77122b9fc20feb32b5bee5d526",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        337,
+        520
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "b64eaf7670d4": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4b4d65a67902235a593e612f2f3e0b038337de289d4959c30687c39e5dcb8b96",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        340
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "c1bafe91350c": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "aacdbff07a116dada43211053340e7c38a773c14862c8b9ccf00bf1466eb1eae",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        974,
+        1179
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "c82521a28b0a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        111
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "d2fda1356d22": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "3fc06a6525ae930a95ebaaae3632ca9c7cba57cc2955af62423a15cda0d1419f",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        340
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "d3b31627948a": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "2219a94e2dc4340f4d90102c195be610f96f2a788792b2e50232459226f691c3",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        877,
+        1044
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "da4a631bac70": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "eb082c856693694f4046c98df07cbf194abb50b5522ac295a00267fd5625b03b",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        898,
+        955
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "da524e1f86dd": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "ef529370c48edcdd886c9bcd5bebee3b99fa1edec8719d18faf5b301983a6d17",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        2605,
+        2769
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "db72fbfb5636": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "fe1bb4b784317fb0735ebcf018424f1d872f6aba481ef33bf638025cad395ccc",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "DIRECT",
+      "span": [
+        520,
+        657
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "dbe76d491b47": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "0b85eaffcf659254de5080e8095fbd75c39f780637cf2c023c652782576c496c",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        101
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ef620ab4fd10": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "4693bba306048ec7b8e71a1bd46a90836f7417cd23c73173889f0affa2245ee4",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        298
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "f70eebfcdffe": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "5b7e3a7b6a0ee9a1fafeb7ef9dabe2e5772392a2f41c84082a7a75685c6edc77",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        0,
+        215
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "f9e92bf862d3": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "66f34a1984d219f89e244b9d4f0bd868f3fe8d3d8a3d8d3ccc37b1ca22d92d14",
+      "first_pass_failure_category": null,
+      "label": "UNSUPPORTED",
+      "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "NARROWER",
+      "span": [
+        440,
+        636
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    },
+    "ff080cec31e8": {
+      "abstention": false,
+      "failure_category": null,
+      "fingerprint": "8331f8f4d3cb424034ce9579d04b0c1b811d3a273531c970af9c0332b77352de",
+      "first_pass_failure_category": null,
+      "label": "SUPPORTED",
+      "quote_status": "VERBATIM_MATCH",
+      "retry_attempted": false,
+      "retry_recovered": false,
+      "scope": "BACKGROUND",
+      "span": [
+        12,
+        101
+      ],
+      "status": "RECORDED",
+      "taxonomy_group": null,
+      "valid": true
+    }
+  },
+  "schema_version": "hardened_judge_report_v2",
+  "split_manifest": {
+    "manifest_path": "audit/blind_v2_36_manifest.json",
+    "n_pairs": 10,
+    "n_tasks": 36,
+    "pubmed_snapshot_version": "frozen50_v1-62150e74602c",
+    "sampling_seed": 20261218,
+    "tasks_payload_sha256": "0494957581d1d3c42fe4b35ac37b275e2e0135095fe4274602492f14490e9626"
+  },
+  "summary": {
+    "additional_cost_usd": 0.0,
+    "additional_input_tokens": 0,
+    "additional_output_tokens": 0,
+    "first_pass": {
+      "abstention_count": 0,
+      "abstention_rate_overall": 0.0,
+      "abstention_rate_within_valid": 0.0,
+      "failure_taxonomy_counts": {
+        "CONTEXT_TRUNCATION": 0,
+        "EXPLICIT_ABSTENTION": 0,
+        "INVALID_JSON": 0,
+        "INVALID_LABEL": 0,
+        "MISSING_ABSTRACT": 0,
+        "MISSING_QUOTE": 0,
+        "PROVIDER_ERROR": 0,
+        "QUOTE_MISMATCH": 0,
+        "SCOPE_MISMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "inadequate_evidence_count": 0,
+      "inadequate_evidence_rate": 0.0,
+      "label_distribution": {
+        "CONTRADICTED": 1,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 33,
+        "UNSUPPORTED": 2
+      },
+      "n_failed": 0,
+      "n_total": 36,
+      "n_valid": 36,
+      "quote_status_distribution": {
+        "CONTEXTUAL_QUOTE_MATCH": 1,
+        "NO_SUPPORTING_QUOTE": 1,
+        "VERBATIM_MATCH": 34
+      },
+      "scope_distribution": {
+        "BACKGROUND": 16,
+        "DIRECT": 18,
+        "NARROWER": 1,
+        "UNCLEAR": 1
+      },
+      "taxonomy_group_counts": {
+        "inadequate_evidence": 0,
+        "semantic_uncertainty": 0,
+        "technical_failure": 0
+      },
+      "technical_failure_count": 0,
+      "technical_failure_rate": 0.0,
+      "valid_coverage": 1.0
+    },
+    "first_pass_coverage": 1.0,
+    "first_pass_valid": 36,
+    "n_total": 36,
+    "remaining_failures": {
+      "by_category": {},
+      "count": 0,
+      "task_ids_by_category": {}
+    },
+    "retry_assisted": {
+      "abstention_count": 0,
+      "abstention_rate_overall": 0.0,
+      "abstention_rate_within_valid": 0.0,
+      "failure_taxonomy_counts": {
+        "CONTEXT_TRUNCATION": 0,
+        "EXPLICIT_ABSTENTION": 0,
+        "INVALID_JSON": 0,
+        "INVALID_LABEL": 0,
+        "MISSING_ABSTRACT": 0,
+        "MISSING_QUOTE": 0,
+        "PROVIDER_ERROR": 0,
+        "QUOTE_MISMATCH": 0,
+        "SCOPE_MISMATCH": 0,
+        "TIMEOUT": 0
+      },
+      "inadequate_evidence_count": 0,
+      "inadequate_evidence_rate": 0.0,
+      "label_distribution": {
+        "CONTRADICTED": 1,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 33,
+        "UNSUPPORTED": 2
+      },
+      "n_failed": 0,
+      "n_total": 36,
+      "n_valid": 36,
+      "quote_status_distribution": {
+        "CONTEXTUAL_QUOTE_MATCH": 1,
+        "NO_SUPPORTING_QUOTE": 1,
+        "VERBATIM_MATCH": 34
+      },
+      "scope_distribution": {
+        "BACKGROUND": 16,
+        "DIRECT": 18,
+        "NARROWER": 1,
+        "UNCLEAR": 1
+      },
+      "taxonomy_group_counts": {
+        "inadequate_evidence": 0,
+        "semantic_uncertainty": 0,
+        "technical_failure": 0
+      },
+      "technical_failure_count": 0,
+      "technical_failure_rate": 0.0,
+      "valid_coverage": 1.0
+    },
+    "retry_assisted_coverage": 1.0,
+    "retry_assisted_valid": 36,
+    "retry_attempted_count": 0,
+    "retry_attempted_ids": [],
+    "retry_recovered_count": 0,
+    "retry_recovered_ids": [],
+    "retry_trigger_reasons": {}
+  },
+  "telemetry": {
+    "additional_cost_usd": 0.0,
+    "api_mode": "generate_content_response_json_schema",
+    "budget_stopped": 0,
+    "estimated_cost_usd": 0.003633,
+    "final_provider_error_count": 0,
+    "final_provider_errors": {},
+    "first_pass_calls": 36,
+    "first_pass_cost_usd": 0.003633,
+    "first_pass_input_tokens": 27340,
+    "first_pass_output_tokens": 2247,
+    "first_pass_provider_error_count": 0,
+    "first_pass_provider_errors": {},
+    "latency_p50_ms": 1268.75,
+    "latency_p95_ms": 2305.07,
+    "max_cost_usd": 0.15,
+    "max_retries": 1,
+    "min_interval_sec": 4.5,
+    "requested_model": "gemini-3.5-flash-lite",
+    "retry_calls": 0,
+    "retry_input_tokens": 0,
+    "retry_output_tokens": 0,
+    "returned_model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "total_calls": 36,
+    "total_input_tokens": 27340,
+    "total_output_tokens": 2247,
+    "total_tokens": 29587,
+    "transport_backoff_waits": 4
+  }
+}
