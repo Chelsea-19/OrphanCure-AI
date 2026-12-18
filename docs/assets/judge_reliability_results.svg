@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="OrphanCure-AI Judge Reliability Audit v1 vs v2">
+  <rect width="920" height="390" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="26" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="700">OrphanCure-AI · Judge Valid Coverage Audit (v1 n=24 vs Hardened v2 n=36)</text>
+  <text x="26" y="54" fill="#94a3b8" font-family="sans-serif" font-size="11.5">MODEL-ASSISTED EVALUATION (human_expert_validation=false) · Eliminating v1 UNSUPPORTED empty-quote censoring</text>
+  <text x="26" y="103" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Judge A (Gemini 3.5, n=24)</text>
+  <text x="26" y="119" fill="#94a3b8" font-family="monospace" font-size="10">9 MISSING_QUOTE, 1 QUOTE_MISMATCH</text>
+  <rect x="270" y="92" width="340" height="20" rx="4" fill="#1e293b"/>
+  <rect x="270" y="92" width="198.3" height="20" rx="4" fill="#64748b"/>
+  <text x="620" y="107" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">14/24 (58.3%)</text>
+  <text x="26" y="157" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Judge B (Qwen2.5-7B, n=24)</text>
+  <text x="26" y="173" fill="#94a3b8" font-family="monospace" font-size="10">11 MISSING_QUOTE, 1 QUOTE_MISMATCH</text>
+  <rect x="270" y="146" width="340" height="20" rx="4" fill="#1e293b"/>
+  <rect x="270" y="146" width="170.0" height="20" rx="4" fill="#64748b"/>
+  <text x="620" y="161" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">12/24 (50.0%)</text>
+  <text x="26" y="211" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Joint Evaluable (n=24)</text>
+  <text x="26" y="227" fill="#94a3b8" font-family="monospace" font-size="10">8/10 agree on joint; Cohen's k = -0.1111</text>
+  <rect x="270" y="200" width="340" height="20" rx="4" fill="#1e293b"/>
+  <rect x="270" y="200" width="141.7" height="20" rx="4" fill="#f59e0b"/>
+  <text x="620" y="215" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="700">10/24 (41.7%)</text>
+  <text x="26" y="265" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v2 Judge A First-Pass (n=36)</text>
+  <text x="26" y="281" fill="#94a3b8" font-family="monospace" font-size="10">0 retries; SUP=33, UNSUP=2, CON=1</text>
+  <rect x="270" y="254" width="340" height="20" rx="4" fill="#1e293b"/>
+  <rect x="270" y="254" width="340.0" height="20" rx="4" fill="#38bdf8"/>
+  <text x="620" y="269" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">36/36 (100.0%)</text>
+  <text x="26" y="319" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v2 Judge B Qwen (n=36)</text>
+  <text x="26" y="335" fill="#94a3b8" font-family="monospace" font-size="10">Notebook 04 ready; awaiting Colab L4 session</text>
+  <rect x="270" y="308" width="340" height="20" rx="4" fill="#1e293b"/>
+  <text x="620" y="323" fill="#94a3b8" font-family="monospace" font-size="12" font-weight="700">NOT_RUN</text>
+  <text x="26" y="360" fill="#cbd5e1" font-family="sans-serif" font-size="11">v2 Judge A scopes (n=36): DIRECT=18, BACKGROUND=16, NARROWER=1, UNCLEAR=1 · Cost=$0.003633</text>
+  <text x="26" y="378" fill="#64748b" font-family="monospace" font-size="10">Generated deterministically from audit/multi_llm_blind_eval_24.json and audit/v2_judge_a_gemini_36.json</text>
+</svg>
