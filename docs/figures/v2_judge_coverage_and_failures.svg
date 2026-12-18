@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0f172a;}</style>
+<text x="28" y="34" font-size="18" font-weight="700">OrphanCure v2 Blind Evaluation: Valid Coverage &amp; 10-Category Failure Taxonomy</text>
+<text x="28" y="54" font-size="12" fill="#475569">MODEL-ASSISTED EVALUATION (human_expert_validation: false) · First-pass failures are always reported separately from max-1 format-repair retry.</text>
+<text x="28" y="84" font-size="14" font-weight="600">Valid Judgment Coverage (0%–100%)</text>
+<text x="175" y="115" font-size="12" text-anchor="end">v1 Gemini (n=24)</text>
+<rect x="185" y="102" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="102" width="169.2" height="18" rx="3" fill="#94a3b8"/>
+<text x="483" y="115" font-size="12" font-weight="600">58.3%</text>
+<text x="175" y="149" font-size="12" text-anchor="end">v1 Qwen (n=24)</text>
+<rect x="185" y="136" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="136" width="145.0" height="18" rx="3" fill="#94a3b8"/>
+<text x="483" y="149" font-size="12" font-weight="600">50.0%</text>
+<text x="175" y="183" font-size="12" text-anchor="end">v1 Joint (n=24)</text>
+<rect x="185" y="170" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="170" width="120.8" height="18" rx="3" fill="#64748b"/>
+<text x="483" y="183" font-size="12" font-weight="600">41.7%</text>
+<text x="175" y="217" font-size="12" text-anchor="end">v2 Gemini Pass-1</text>
+<rect x="185" y="204" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="204" width="290.0" height="18" rx="3" fill="#0ea5e9"/>
+<text x="483" y="217" font-size="12" font-weight="600">100.0%</text>
+<text x="175" y="251" font-size="12" text-anchor="end">v2 Gemini +Retry</text>
+<rect x="185" y="238" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="238" width="290.0" height="18" rx="3" fill="#0284c7"/>
+<text x="483" y="251" font-size="12" font-weight="600">100.0%</text>
+<text x="175" y="285" font-size="12" text-anchor="end">v2 Qwen Pass-1</text>
+<rect x="185" y="272" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="272" width="185.3" height="18" rx="3" fill="#10b981"/>
+<text x="483" y="285" font-size="12" font-weight="600">63.9%</text>
+<text x="175" y="319" font-size="12" text-anchor="end">v2 Qwen +Retry</text>
+<rect x="185" y="306" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="306" width="185.3" height="18" rx="3" fill="#059669"/>
+<text x="483" y="319" font-size="12" font-weight="600">63.9%</text>
+<text x="175" y="353" font-size="12" text-anchor="end">v2 Joint Pass-1</text>
+<rect x="185" y="340" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="340" width="185.3" height="18" rx="3" fill="#f59e0b"/>
+<text x="483" y="353" font-size="12" font-weight="600">63.9%</text>
+<text x="175" y="387" font-size="12" text-anchor="end">v2 Joint +Retry</text>
+<rect x="185" y="374" width="290" height="18" rx="3" fill="#f1f5f9"/>
+<rect x="185" y="374" width="185.3" height="18" rx="3" fill="#d97706"/>
+<text x="483" y="387" font-size="12" font-weight="600">63.9%</text>
+<text x="555" y="84" font-size="14" font-weight="600">10-Category Failure Taxonomy (Pass-1 → +Retry)</text>
+<text x="555" y="106" font-size="11" font-weight="700" fill="#475569">Category</text>
+<text x="765" y="106" font-size="11" font-weight="700" fill="#0284c7">Gemini</text>
+<text x="855" y="106" font-size="11" font-weight="700" fill="#059669">Qwen</text>
+<line x1="555" y1="112" x2="956" y2="112" stroke="#cbd5e1"/>
+<rect x="551" y="116" width="405" height="24" fill="#f8fafc"/>
+<text x="555" y="132" font-size="11">MISSING_ABSTRACT</text>
+<text x="765" y="132" font-size="11">0 → 0</text>
+<text x="855" y="132" font-size="11">0 → 0</text>
+<rect x="551" y="145" width="405" height="24" fill="#ffffff"/>
+<text x="555" y="161" font-size="11">INVALID_JSON</text>
+<text x="765" y="161" font-size="11">0 → 0</text>
+<text x="855" y="161" font-size="11">6 → 7</text>
+<rect x="551" y="174" width="405" height="24" fill="#f8fafc"/>
+<text x="555" y="190" font-size="11">MISSING_QUOTE</text>
+<text x="765" y="190" font-size="11">0 → 0</text>
+<text x="855" y="190" font-size="11">0 → 0</text>
+<rect x="551" y="203" width="405" height="24" fill="#ffffff"/>
+<text x="555" y="219" font-size="11">QUOTE_MISMATCH</text>
+<text x="765" y="219" font-size="11">0 → 0</text>
+<text x="855" y="219" font-size="11">7 → 6</text>
+<rect x="551" y="232" width="405" height="24" fill="#f8fafc"/>
+<text x="555" y="248" font-size="11">INVALID_LABEL</text>
+<text x="765" y="248" font-size="11">0 → 0</text>
+<text x="855" y="248" font-size="11">0 → 0</text>
+<rect x="551" y="261" width="405" height="24" fill="#ffffff"/>
+<text x="555" y="277" font-size="11">SCOPE_MISMATCH</text>
+<text x="765" y="277" font-size="11">0 → 0</text>
+<text x="855" y="277" font-size="11">0 → 0</text>
+<rect x="551" y="290" width="405" height="24" fill="#f8fafc"/>
+<text x="555" y="306" font-size="11">EXPLICIT_ABSTENTION</text>
+<text x="765" y="306" font-size="11">0 → 0</text>
+<text x="855" y="306" font-size="11">0 → 0</text>
+<rect x="551" y="319" width="405" height="24" fill="#ffffff"/>
+<text x="555" y="335" font-size="11">PROVIDER_ERROR</text>
+<text x="765" y="335" font-size="11">0 → 0</text>
+<text x="855" y="335" font-size="11">0 → 0</text>
+<rect x="551" y="348" width="405" height="24" fill="#f8fafc"/>
+<text x="555" y="364" font-size="11">TIMEOUT</text>
+<text x="765" y="364" font-size="11">0 → 0</text>
+<text x="855" y="364" font-size="11">0 → 0</text>
+<rect x="551" y="377" width="405" height="24" fill="#ffffff"/>
+<text x="555" y="393" font-size="11">CONTEXT_TRUNCATION</text>
+<text x="765" y="393" font-size="11">0 → 0</text>
+<text x="855" y="393" font-size="11">0 → 0</text>
+<rect x="28" y="448" width="924" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="42" y="469" font-size="12" font-weight="600">Gemini retry: 0 attempted, 0 recovered, +$0.000000 · Qwen retry: 13 attempted, 0 recovered, +$0.000000</text>
+<text x="42" y="488" font-size="11" fill="#475569">Joint valid coverage: 63.9% first-pass → 63.9% retry-assisted (n=23/36).</text>
+</svg>

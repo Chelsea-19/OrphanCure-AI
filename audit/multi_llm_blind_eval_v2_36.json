@@ -1,0 +1,2000 @@
+{
+  "cluster_bootstrap_95ci": {
+    "cluster_unit": "drug_disease_pair",
+    "evidence_scope_agreement": {
+      "ci_high": 0.7223,
+      "ci_low": 0.3,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.5217
+    },
+    "joint_first_pass_coverage": {
+      "ci_high": 0.8333,
+      "ci_low": 0.4667,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.6389
+    },
+    "joint_retry_assisted_coverage": {
+      "ci_high": 0.8333,
+      "ci_low": 0.4688,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.6389
+    },
+    "judge_a_first_pass_coverage": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 1.0
+    },
+    "judge_a_retry_assisted_coverage": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 1.0
+    },
+    "judge_a_supported_rate": {
+      "ci_high": 1.0,
+      "ci_low": 0.8,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.9167
+    },
+    "judge_a_unsupported_rate": {
+      "ci_high": 0.1316,
+      "ci_low": 0.0,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.0556
+    },
+    "judge_b_first_pass_coverage": {
+      "ci_high": 0.8236,
+      "ci_low": 0.4667,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.6389
+    },
+    "judge_b_retry_assisted_coverage": {
+      "ci_high": 0.8159,
+      "ci_low": 0.4667,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.6389
+    },
+    "judge_b_supported_rate": {
+      "ci_high": 1.0,
+      "ci_low": 0.6842,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.8696
+    },
+    "judge_b_unsupported_rate": {
+      "ci_high": 0.3078,
+      "ci_low": 0.0,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.1304
+    },
+    "label_cohens_kappa": {
+      "ci_high": 0.303,
+      "ci_low": -0.1619,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 1948,
+      "point": 0.065
+    },
+    "label_scope_cohens_kappa": {
+      "ci_high": 0.514,
+      "ci_low": 0.0751,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.2792
+    },
+    "n_boot": 2000,
+    "n_clusters": 10,
+    "raw_label_agreement": {
+      "ci_high": 0.96,
+      "ci_low": 0.5652,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.7826
+    },
+    "raw_label_scope_agreement": {
+      "ci_high": 0.7143,
+      "ci_low": 0.2999,
+      "n_clusters": 10,
+      "n_valid_bootstraps": 2000,
+      "point": 0.5217
+    },
+    "seed": 20261218
+  },
+  "disclaimer": "Model-assisted evaluation (v2 hardened protocol) using independent LLMs paired with deterministic quote verification. This is NOT independent human expert or clinical validation.",
+  "evaluation_mode": "MODEL_ASSISTED_MULTI_LLM_BLIND_EVALUATION_V2",
+  "failure_taxonomy_groups": {
+    "CONTEXT_TRUNCATION": "technical_failure",
+    "EXPLICIT_ABSTENTION": "semantic_uncertainty",
+    "INVALID_JSON": "technical_failure",
+    "INVALID_LABEL": "technical_failure",
+    "MISSING_ABSTRACT": "inadequate_evidence",
+    "MISSING_QUOTE": "technical_failure",
+    "PROVIDER_ERROR": "technical_failure",
+    "QUOTE_MISMATCH": "technical_failure",
+    "SCOPE_MISMATCH": "technical_failure",
+    "TIMEOUT": "technical_failure"
+  },
+  "first_pass_comparison": {
+    "disagreement_count": 11,
+    "disagreement_queue": [
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            126,
+            207
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "7cc8053d44d9bac0509776b3d5ad4f170a483e92cbb17dbe63b94efdad34f586",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            126,
+            207
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            126,
+            207
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "3747892d3a72"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            169
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "964d83cebbf13d08bd2065e9e7fbd14e87b9627cf0012be85a4f22a9dc0477cc",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "UNSUPPORTED",
+          "quote_status": "NO_SUPPORTING_QUOTE",
+          "scope": "UNCLEAR",
+          "span": null
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            253,
+            360
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "6ad11674e139"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "f89435b6201d6aea672cde245f86c1c4e4047c2a7b3f601021ae7ea9d3acde00",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "CONTRADICTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            1091,
+            1319
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            379
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "738b134fa5f2"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            372,
+            520
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "7891d054e7f6bda0db81ca4bd5e284fe46acd66e753693dafa83089e9f62cb88",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            372,
+            520
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            337,
+            520
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "91e2d198228c"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            0,
+            111
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "a8a83dff17e7"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            119,
+            319
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "598e0cf6b6184f04ccbe197bb148d9d9b06e2b77122b9fc20feb32b5bee5d526",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            337,
+            520
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            386,
+            495
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "aeeeb0809a8a"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            0,
+            111
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "c82521a28b0a"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            101
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "0b85eaffcf659254de5080e8095fbd75c39f780637cf2c023c652782576c496c",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "dbe76d491b47"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "4693bba306048ec7b8e71a1bd46a90836f7417cd23c73173889f0affa2245ee4",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            298
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            298
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "ef620ab4fd10"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            440,
+            636
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "66f34a1984d219f89e244b9d4f0bd868f3fe8d3d8a3d8d3ccc37b1ca22d92d14",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            440,
+            636
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            440,
+            636
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "f9e92bf862d3"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "8331f8f4d3cb424034ce9579d04b0c1b811d3a273531c970af9c0332b77352de",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "ff080cec31e8"
+      }
+    ],
+    "evidence_scope_agreement": 0.5217,
+    "evidence_scope_agreement_given_same_label": 0.6667,
+    "joint_valid_coverage": 0.6389,
+    "label_cohens_kappa": {
+      "expected_agreement": 0.7675,
+      "kappa": 0.065,
+      "n_joint": 23,
+      "observed_agreement": 0.7826,
+      "status": "ok"
+    },
+    "label_confusion_matrix": {
+      "CONTRADICTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 1
+      },
+      "INDETERMINATE": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0
+      },
+      "SUPPORTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 18,
+        "UNSUPPORTED": 2
+      },
+      "UNSUPPORTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 2,
+        "UNSUPPORTED": 0
+      }
+    },
+    "label_disagreement_count": 5,
+    "label_scope_cohens_kappa": {
+      "expected_agreement": 0.3365,
+      "kappa": 0.2792,
+      "n_joint": 23,
+      "observed_agreement": 0.5217,
+      "status": "ok"
+    },
+    "n_joint": 23,
+    "n_total": 36,
+    "per_label_agreement": {
+      "CONTRADICTED": {
+        "both": 0,
+        "count_a": 1,
+        "count_b": 0,
+        "jaccard": 0.0,
+        "only_a": 1,
+        "only_b": 0,
+        "specific_agreement": 0.0
+      },
+      "INDETERMINATE": {
+        "both": 0,
+        "count_a": 0,
+        "count_b": 0,
+        "jaccard": null,
+        "only_a": 0,
+        "only_b": 0,
+        "specific_agreement": null
+      },
+      "SUPPORTED": {
+        "both": 18,
+        "count_a": 20,
+        "count_b": 20,
+        "jaccard": 0.8182,
+        "only_a": 2,
+        "only_b": 2,
+        "specific_agreement": 0.9
+      },
+      "UNSUPPORTED": {
+        "both": 0,
+        "count_a": 2,
+        "count_b": 3,
+        "jaccard": 0.0,
+        "only_a": 2,
+        "only_b": 3,
+        "specific_agreement": 0.0
+      }
+    },
+    "quote_vs_semantic_divergence": [
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "2d406c354e76"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "32650def1dbf"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "3747892d3a72"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "3b0f8cc49ad1"
+      },
+      {
+        "judge_a": {
+          "label": "UNSUPPORTED",
+          "scope": "UNCLEAR",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "6ad11674e139"
+      },
+      {
+        "judge_a": {
+          "label": "CONTRADICTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "738b134fa5f2"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": null,
+          "scope": null,
+          "valid": false
+        },
+        "quote_matched": true,
+        "task_id": "7452774ebcfc"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "768ff7112a67"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "91e2d198228c"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "a8a83dff17e7"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "aeeeb0809a8a"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "c82521a28b0a"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "d2fda1356d22"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "dbe76d491b47"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "ef620ab4fd10"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": null,
+          "scope": null,
+          "valid": false
+        },
+        "quote_matched": true,
+        "task_id": "f70eebfcdffe"
+      },
+      {
+        "judge_a": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "f9e92bf862d3"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "ff080cec31e8"
+      }
+    ],
+    "quote_vs_semantic_divergence_count": 18,
+    "raw_label_agreement": 0.7826,
+    "raw_label_scope_agreement": 0.5217,
+    "scope_cohens_kappa": {
+      "expected_agreement": 0.3875,
+      "kappa": 0.2191,
+      "n_joint": 23,
+      "observed_agreement": 0.5217,
+      "status": "ok"
+    },
+    "scope_only_disagreement_count": 6,
+    "unpaired_ids": [
+      "4630c7a37f56",
+      "5402391eb635",
+      "5c60a516f816",
+      "64d5998c435d",
+      "660b2c55928a",
+      "7452774ebcfc",
+      "aadd6fbd8a09",
+      "ad275eca2da0",
+      "ad77bd300a3c",
+      "d3b31627948a",
+      "da4a631bac70",
+      "db72fbfb5636",
+      "f70eebfcdffe"
+    ]
+  },
+  "human_expert_validation": false,
+  "judge_a": {
+    "reviewer": "gemini/gemini-3.5-flash-lite",
+    "summary": {
+      "additional_cost_usd": 0.0,
+      "additional_input_tokens": 0,
+      "additional_output_tokens": 0,
+      "first_pass": {
+        "abstention_count": 0,
+        "abstention_rate_overall": 0.0,
+        "abstention_rate_within_valid": 0.0,
+        "failure_taxonomy_counts": {
+          "CONTEXT_TRUNCATION": 0,
+          "EXPLICIT_ABSTENTION": 0,
+          "INVALID_JSON": 0,
+          "INVALID_LABEL": 0,
+          "MISSING_ABSTRACT": 0,
+          "MISSING_QUOTE": 0,
+          "PROVIDER_ERROR": 0,
+          "QUOTE_MISMATCH": 0,
+          "SCOPE_MISMATCH": 0,
+          "TIMEOUT": 0
+        },
+        "inadequate_evidence_count": 0,
+        "inadequate_evidence_rate": 0.0,
+        "label_distribution": {
+          "CONTRADICTED": 1,
+          "INDETERMINATE": 0,
+          "SUPPORTED": 33,
+          "UNSUPPORTED": 2
+        },
+        "n_failed": 0,
+        "n_total": 36,
+        "n_valid": 36,
+        "quote_status_distribution": {
+          "CONTEXTUAL_QUOTE_MATCH": 1,
+          "NO_SUPPORTING_QUOTE": 1,
+          "VERBATIM_MATCH": 34
+        },
+        "scope_distribution": {
+          "BACKGROUND": 16,
+          "DIRECT": 18,
+          "NARROWER": 1,
+          "UNCLEAR": 1
+        },
+        "taxonomy_group_counts": {
+          "inadequate_evidence": 0,
+          "semantic_uncertainty": 0,
+          "technical_failure": 0
+        },
+        "technical_failure_count": 0,
+        "technical_failure_rate": 0.0,
+        "valid_coverage": 1.0
+      },
+      "first_pass_coverage": 1.0,
+      "first_pass_valid": 36,
+      "n_total": 36,
+      "remaining_failures": {
+        "by_category": {},
+        "count": 0,
+        "task_ids_by_category": {}
+      },
+      "retry_assisted": {
+        "abstention_count": 0,
+        "abstention_rate_overall": 0.0,
+        "abstention_rate_within_valid": 0.0,
+        "failure_taxonomy_counts": {
+          "CONTEXT_TRUNCATION": 0,
+          "EXPLICIT_ABSTENTION": 0,
+          "INVALID_JSON": 0,
+          "INVALID_LABEL": 0,
+          "MISSING_ABSTRACT": 0,
+          "MISSING_QUOTE": 0,
+          "PROVIDER_ERROR": 0,
+          "QUOTE_MISMATCH": 0,
+          "SCOPE_MISMATCH": 0,
+          "TIMEOUT": 0
+        },
+        "inadequate_evidence_count": 0,
+        "inadequate_evidence_rate": 0.0,
+        "label_distribution": {
+          "CONTRADICTED": 1,
+          "INDETERMINATE": 0,
+          "SUPPORTED": 33,
+          "UNSUPPORTED": 2
+        },
+        "n_failed": 0,
+        "n_total": 36,
+        "n_valid": 36,
+        "quote_status_distribution": {
+          "CONTEXTUAL_QUOTE_MATCH": 1,
+          "NO_SUPPORTING_QUOTE": 1,
+          "VERBATIM_MATCH": 34
+        },
+        "scope_distribution": {
+          "BACKGROUND": 16,
+          "DIRECT": 18,
+          "NARROWER": 1,
+          "UNCLEAR": 1
+        },
+        "taxonomy_group_counts": {
+          "inadequate_evidence": 0,
+          "semantic_uncertainty": 0,
+          "technical_failure": 0
+        },
+        "technical_failure_count": 0,
+        "technical_failure_rate": 0.0,
+        "valid_coverage": 1.0
+      },
+      "retry_assisted_coverage": 1.0,
+      "retry_assisted_valid": 36,
+      "retry_attempted_count": 0,
+      "retry_attempted_ids": [],
+      "retry_recovered_count": 0,
+      "retry_recovered_ids": [],
+      "retry_trigger_reasons": {}
+    },
+    "telemetry": {
+      "additional_cost_usd": 0.0,
+      "api_mode": "generate_content_response_json_schema",
+      "budget_stopped": 0,
+      "estimated_cost_usd": 0.003633,
+      "final_provider_error_count": 0,
+      "final_provider_errors": {},
+      "first_pass_calls": 36,
+      "first_pass_cost_usd": 0.003633,
+      "first_pass_input_tokens": 27340,
+      "first_pass_output_tokens": 2247,
+      "first_pass_provider_error_count": 0,
+      "first_pass_provider_errors": {},
+      "latency_p50_ms": 1268.75,
+      "latency_p95_ms": 2305.07,
+      "max_cost_usd": 0.15,
+      "max_retries": 1,
+      "min_interval_sec": 4.5,
+      "requested_model": "gemini-3.5-flash-lite",
+      "retry_calls": 0,
+      "retry_input_tokens": 0,
+      "retry_output_tokens": 0,
+      "returned_model_versions": [
+        "gemini-3.5-flash-lite"
+      ],
+      "total_calls": 36,
+      "total_input_tokens": 27340,
+      "total_output_tokens": 2247,
+      "total_tokens": 29587,
+      "transport_backoff_waits": 4
+    }
+  },
+  "judge_b": {
+    "reviewer": "qwen/Qwen/Qwen2.5-7B-Instruct",
+    "summary": {
+      "additional_cost_usd": 0.0,
+      "additional_input_tokens": 10451,
+      "additional_output_tokens": 1642,
+      "first_pass": {
+        "abstention_count": 0,
+        "abstention_rate_overall": 0.0,
+        "abstention_rate_within_valid": 0.0,
+        "failure_taxonomy_counts": {
+          "CONTEXT_TRUNCATION": 0,
+          "EXPLICIT_ABSTENTION": 0,
+          "INVALID_JSON": 6,
+          "INVALID_LABEL": 0,
+          "MISSING_ABSTRACT": 0,
+          "MISSING_QUOTE": 0,
+          "PROVIDER_ERROR": 0,
+          "QUOTE_MISMATCH": 7,
+          "SCOPE_MISMATCH": 0,
+          "TIMEOUT": 0
+        },
+        "inadequate_evidence_count": 0,
+        "inadequate_evidence_rate": 0.0,
+        "label_distribution": {
+          "CONTRADICTED": 0,
+          "INDETERMINATE": 0,
+          "SUPPORTED": 20,
+          "UNSUPPORTED": 3
+        },
+        "n_failed": 13,
+        "n_total": 36,
+        "n_valid": 23,
+        "quote_status_distribution": {
+          "CONTEXTUAL_QUOTE_MATCH": 3,
+          "VERBATIM_MATCH": 20
+        },
+        "scope_distribution": {
+          "BACKGROUND": 8,
+          "DIRECT": 13,
+          "NARROWER": 2,
+          "UNCLEAR": 0
+        },
+        "taxonomy_group_counts": {
+          "inadequate_evidence": 0,
+          "semantic_uncertainty": 0,
+          "technical_failure": 13
+        },
+        "technical_failure_count": 13,
+        "technical_failure_rate": 0.3611,
+        "valid_coverage": 0.6389
+      },
+      "first_pass_coverage": 0.6389,
+      "first_pass_valid": 23,
+      "n_total": 36,
+      "remaining_failures": {
+        "by_category": {
+          "INVALID_JSON": 7,
+          "QUOTE_MISMATCH": 6
+        },
+        "count": 13,
+        "task_ids_by_category": {
+          "INVALID_JSON": [
+            "4630c7a37f56",
+            "5c60a516f816",
+            "64d5998c435d",
+            "aadd6fbd8a09",
+            "ad275eca2da0",
+            "ad77bd300a3c",
+            "da4a631bac70"
+          ],
+          "QUOTE_MISMATCH": [
+            "5402391eb635",
+            "660b2c55928a",
+            "7452774ebcfc",
+            "d3b31627948a",
+            "db72fbfb5636",
+            "f70eebfcdffe"
+          ]
+        }
+      },
+      "retry_assisted": {
+        "abstention_count": 0,
+        "abstention_rate_overall": 0.0,
+        "abstention_rate_within_valid": 0.0,
+        "failure_taxonomy_counts": {
+          "CONTEXT_TRUNCATION": 0,
+          "EXPLICIT_ABSTENTION": 0,
+          "INVALID_JSON": 7,
+          "INVALID_LABEL": 0,
+          "MISSING_ABSTRACT": 0,
+          "MISSING_QUOTE": 0,
+          "PROVIDER_ERROR": 0,
+          "QUOTE_MISMATCH": 6,
+          "SCOPE_MISMATCH": 0,
+          "TIMEOUT": 0
+        },
+        "inadequate_evidence_count": 0,
+        "inadequate_evidence_rate": 0.0,
+        "label_distribution": {
+          "CONTRADICTED": 0,
+          "INDETERMINATE": 0,
+          "SUPPORTED": 20,
+          "UNSUPPORTED": 3
+        },
+        "n_failed": 13,
+        "n_total": 36,
+        "n_valid": 23,
+        "quote_status_distribution": {
+          "CONTEXTUAL_QUOTE_MATCH": 3,
+          "VERBATIM_MATCH": 20
+        },
+        "scope_distribution": {
+          "BACKGROUND": 8,
+          "DIRECT": 13,
+          "NARROWER": 2,
+          "UNCLEAR": 0
+        },
+        "taxonomy_group_counts": {
+          "inadequate_evidence": 0,
+          "semantic_uncertainty": 0,
+          "technical_failure": 13
+        },
+        "technical_failure_count": 13,
+        "technical_failure_rate": 0.3611,
+        "valid_coverage": 0.6389
+      },
+      "retry_assisted_coverage": 0.6389,
+      "retry_assisted_valid": 23,
+      "retry_attempted_count": 13,
+      "retry_attempted_ids": [
+        "4630c7a37f56",
+        "5402391eb635",
+        "5c60a516f816",
+        "64d5998c435d",
+        "660b2c55928a",
+        "7452774ebcfc",
+        "aadd6fbd8a09",
+        "ad275eca2da0",
+        "ad77bd300a3c",
+        "d3b31627948a",
+        "da4a631bac70",
+        "db72fbfb5636",
+        "f70eebfcdffe"
+      ],
+      "retry_recovered_count": 0,
+      "retry_recovered_ids": [],
+      "retry_trigger_reasons": {
+        "INVALID_JSON": 6,
+        "QUOTE_MISMATCH": 7
+      }
+    },
+    "telemetry": {
+      "additional_cost_usd": 0.0,
+      "api_mode": "hf_transformers_local_gpu",
+      "estimated_cost_usd": 0.0,
+      "final_provider_error_count": 0,
+      "final_provider_errors": {},
+      "first_pass_calls": 36,
+      "first_pass_cost_usd": 0.0,
+      "first_pass_input_tokens": 28746,
+      "first_pass_output_tokens": 2863,
+      "first_pass_provider_error_count": 0,
+      "first_pass_provider_errors": {},
+      "latency_p50_ms": 3919.01,
+      "latency_p95_ms": 11985.72,
+      "max_retries": 1,
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "peak_vram_mb": 14767.2,
+      "requested_model": "Qwen/Qwen2.5-7B-Instruct",
+      "retry_calls": 13,
+      "retry_input_tokens": 10451,
+      "retry_output_tokens": 1642,
+      "returned_model_versions": [
+        "a09a35458c702b33eeacc393d103063234e8bc28"
+      ],
+      "total_calls": 49,
+      "total_input_tokens": 39197,
+      "total_output_tokens": 4505,
+      "total_tokens": 43702
+    }
+  },
+  "post_hoc_arm_summary": {
+    "full": {
+      "both_direct_supported": 3,
+      "both_supported": 9,
+      "both_unsupported": 0,
+      "det_quote_matched": 17,
+      "joint_valid": 12,
+      "judge_a_valid": 18,
+      "judge_b_valid": 12,
+      "n": 18
+    },
+    "no_verifier": {
+      "both_direct_supported": 3,
+      "both_supported": 9,
+      "both_unsupported": 0,
+      "det_quote_matched": 15,
+      "joint_valid": 11,
+      "judge_a_valid": 18,
+      "judge_b_valid": 11,
+      "n": 18
+    }
+  },
+  "prompt_version": "hardened_judge_v2.0",
+  "retry_assisted_comparison": {
+    "disagreement_count": 11,
+    "disagreement_queue": [
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            126,
+            207
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "7cc8053d44d9bac0509776b3d5ad4f170a483e92cbb17dbe63b94efdad34f586",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            126,
+            207
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            126,
+            207
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "3747892d3a72"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            169
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "964d83cebbf13d08bd2065e9e7fbd14e87b9627cf0012be85a4f22a9dc0477cc",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "UNSUPPORTED",
+          "quote_status": "NO_SUPPORTING_QUOTE",
+          "scope": "UNCLEAR",
+          "span": null
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            253,
+            360
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "6ad11674e139"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "f89435b6201d6aea672cde245f86c1c4e4047c2a7b3f601021ae7ea9d3acde00",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "CONTRADICTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            1091,
+            1319
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            379
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "738b134fa5f2"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            372,
+            520
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "7891d054e7f6bda0db81ca4bd5e284fe46acd66e753693dafa83089e9f62cb88",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            372,
+            520
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            337,
+            520
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "91e2d198228c"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            0,
+            111
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "a8a83dff17e7"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            119,
+            319
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "598e0cf6b6184f04ccbe197bb148d9d9b06e2b77122b9fc20feb32b5bee5d526",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            337,
+            520
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            386,
+            495
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "aeeeb0809a8a"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            0,
+            111
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "9a3b4fce3e5592f3922dce7fb18fa4bb91b0c89abae02d80828c26581c4bde91",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            0,
+            111
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "c82521a28b0a"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            101
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "0b85eaffcf659254de5080e8095fbd75c39f780637cf2c023c652782576c496c",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "dbe76d491b47"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "4693bba306048ec7b8e71a1bd46a90836f7417cd23c73173889f0affa2245ee4",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            298
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            298
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "ef620ab4fd10"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            440,
+            636
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "66f34a1984d219f89e244b9d4f0bd868f3fe8d3d8a3d8d3ccc37b1ca22d92d14",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "UNSUPPORTED",
+          "quote_status": "CONTEXTUAL_QUOTE_MATCH",
+          "scope": "NARROWER",
+          "span": [
+            440,
+            636
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            440,
+            636
+          ]
+        },
+        "label_disagreed": true,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "f9e92bf862d3"
+      },
+      {
+        "deterministic_citation": {
+          "quote_matched": true,
+          "span": [
+            12,
+            212
+          ],
+          "status": "QUOTE_MATCHED"
+        },
+        "fingerprint": "8331f8f4d3cb424034ce9579d04b0c1b811d3a273531c970af9c0332b77352de",
+        "judge_a": {
+          "id": "gemini/gemini-3.5-flash-lite",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "BACKGROUND",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "judge_b": {
+          "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+          "label": "SUPPORTED",
+          "quote_status": "VERBATIM_MATCH",
+          "scope": "DIRECT",
+          "span": [
+            12,
+            101
+          ]
+        },
+        "label_disagreed": false,
+        "scope_disagreed": true,
+        "spot_check_status": "PENDING",
+        "task_id": "ff080cec31e8"
+      }
+    ],
+    "evidence_scope_agreement": 0.5217,
+    "evidence_scope_agreement_given_same_label": 0.6667,
+    "joint_valid_coverage": 0.6389,
+    "label_cohens_kappa": {
+      "expected_agreement": 0.7675,
+      "kappa": 0.065,
+      "n_joint": 23,
+      "observed_agreement": 0.7826,
+      "status": "ok"
+    },
+    "label_confusion_matrix": {
+      "CONTRADICTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 1
+      },
+      "INDETERMINATE": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 0,
+        "UNSUPPORTED": 0
+      },
+      "SUPPORTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 18,
+        "UNSUPPORTED": 2
+      },
+      "UNSUPPORTED": {
+        "CONTRADICTED": 0,
+        "INDETERMINATE": 0,
+        "SUPPORTED": 2,
+        "UNSUPPORTED": 0
+      }
+    },
+    "label_disagreement_count": 5,
+    "label_scope_cohens_kappa": {
+      "expected_agreement": 0.3365,
+      "kappa": 0.2792,
+      "n_joint": 23,
+      "observed_agreement": 0.5217,
+      "status": "ok"
+    },
+    "n_joint": 23,
+    "n_total": 36,
+    "per_label_agreement": {
+      "CONTRADICTED": {
+        "both": 0,
+        "count_a": 1,
+        "count_b": 0,
+        "jaccard": 0.0,
+        "only_a": 1,
+        "only_b": 0,
+        "specific_agreement": 0.0
+      },
+      "INDETERMINATE": {
+        "both": 0,
+        "count_a": 0,
+        "count_b": 0,
+        "jaccard": null,
+        "only_a": 0,
+        "only_b": 0,
+        "specific_agreement": null
+      },
+      "SUPPORTED": {
+        "both": 18,
+        "count_a": 20,
+        "count_b": 20,
+        "jaccard": 0.8182,
+        "only_a": 2,
+        "only_b": 2,
+        "specific_agreement": 0.9
+      },
+      "UNSUPPORTED": {
+        "both": 0,
+        "count_a": 2,
+        "count_b": 3,
+        "jaccard": 0.0,
+        "only_a": 2,
+        "only_b": 3,
+        "specific_agreement": 0.0
+      }
+    },
+    "quote_vs_semantic_divergence": [
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "2d406c354e76"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "32650def1dbf"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "3747892d3a72"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "3b0f8cc49ad1"
+      },
+      {
+        "judge_a": {
+          "label": "UNSUPPORTED",
+          "scope": "UNCLEAR",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "6ad11674e139"
+      },
+      {
+        "judge_a": {
+          "label": "CONTRADICTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "738b134fa5f2"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": null,
+          "scope": null,
+          "valid": false
+        },
+        "quote_matched": true,
+        "task_id": "7452774ebcfc"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "768ff7112a67"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "91e2d198228c"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "a8a83dff17e7"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "aeeeb0809a8a"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "c82521a28b0a"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "d2fda1356d22"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "dbe76d491b47"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "ef620ab4fd10"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": null,
+          "scope": null,
+          "valid": false
+        },
+        "quote_matched": true,
+        "task_id": "f70eebfcdffe"
+      },
+      {
+        "judge_a": {
+          "label": "UNSUPPORTED",
+          "scope": "NARROWER",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "f9e92bf862d3"
+      },
+      {
+        "judge_a": {
+          "label": "SUPPORTED",
+          "scope": "BACKGROUND",
+          "valid": true
+        },
+        "judge_b": {
+          "label": "SUPPORTED",
+          "scope": "DIRECT",
+          "valid": true
+        },
+        "quote_matched": true,
+        "task_id": "ff080cec31e8"
+      }
+    ],
+    "quote_vs_semantic_divergence_count": 18,
+    "raw_label_agreement": 0.7826,
+    "raw_label_scope_agreement": 0.5217,
+    "scope_cohens_kappa": {
+      "expected_agreement": 0.3875,
+      "kappa": 0.2191,
+      "n_joint": 23,
+      "observed_agreement": 0.5217,
+      "status": "ok"
+    },
+    "scope_only_disagreement_count": 6,
+    "unpaired_ids": [
+      "4630c7a37f56",
+      "5402391eb635",
+      "5c60a516f816",
+      "64d5998c435d",
+      "660b2c55928a",
+      "7452774ebcfc",
+      "aadd6fbd8a09",
+      "ad275eca2da0",
+      "ad77bd300a3c",
+      "d3b31627948a",
+      "da4a631bac70",
+      "db72fbfb5636",
+      "f70eebfcdffe"
+    ]
+  },
+  "schema_version": "multi_llm_blind_eval_v2",
+  "split_info": {
+    "disjointness_audit": {
+      "blind24_claim_overlap": 0,
+      "blind24_pair_overlap": 0,
+      "pilot_and_blind24_pmid_statement_overlap": 0,
+      "pilot_and_blind24_task_id_overlap": 0,
+      "pilot_pair_overlap": 0,
+      "strictly_disjoint": true
+    },
+    "manifest_path": "audit/blind_v2_36_manifest.json",
+    "n_pairs": 10,
+    "n_tasks": 36,
+    "pubmed_snapshot_version": "frozen50_v1-62150e74602c",
+    "sampling_seed": 20261218,
+    "tasks_payload_sha256": "0494957581d1d3c42fe4b35ac37b275e2e0135095fe4274602492f14490e9626"
+  }
+}

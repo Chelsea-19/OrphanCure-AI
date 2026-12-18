@@ -34,8 +34,17 @@ def build_svg() -> str:
         (f"v2 Judge A First-Pass (n={v2_ja_n})", v2_ja_fp, f"{v2_ja_valid}/{v2_ja_n} ({v2_ja_fp:.1f}%)", "#38bdf8", f"0 retries; SUP={v2_labels['SUPPORTED']}, UNSUP={v2_labels['UNSUPPORTED']}, CON={v2_labels['CONTRADICTED']}"),
     ]
     if v2_merged:
-        jb_cov = v2_merged["judge_b"]["retry_assisted_coverage"] * 100.0
-        bars.append((f"v2 Judge B Qwen (n={v2_ja_n})", jb_cov, f"{jb_cov:.1f}%", "#34d399", "Merged v2 dual-judge run"))
+        jb_sum = v2_merged["judge_b"]["summary"]
+        jb_cov = jb_sum["retry_assisted_coverage"] * 100.0
+        jb_val = jb_sum["retry_assisted_valid"]
+        rc = v2_merged["retry_assisted_comparison"]
+        bars.append((
+            f"v2 Judge B Qwen2.5-7B (n={v2_ja_n})",
+            jb_cov,
+            f"{jb_val}/{v2_ja_n} ({jb_cov:.1f}%)",
+            "#34d399",
+            f"0 MISSING_QUOTE; 7 INVALID_JSON, 6 QUOTE_MISMATCH (retry 0/13); joint k={rc['label_scope_cohens_kappa']['kappa']:+.2f}",
+        ))
     else:
         bars.append((f"v2 Judge B Qwen (n={v2_ja_n})", 0.0, "NOT_RUN", "#334155", "Notebook 04 ready; awaiting Colab L4 session"))
 

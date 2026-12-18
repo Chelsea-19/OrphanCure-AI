@@ -59,14 +59,21 @@ Audited **24 blinded claim–citation tasks** (12 pairs × 2 arms, excluding `pi
 - **Jointly Evaluable Coverage & Agreement**: Only **`10/24` (`41.7%`)** tasks were jointly evaluable. Among those 10 jointly evaluable cases (NOT all 24), raw `(label, scope)` agreement was **`8/10` (`80.0%`)** with chance-corrected **Cohen's κ = `-0.1111`** (`p_e = 0.82`; label-only κ = `null/undefined` because recorded labels collapsed to 100% `SUPPORTED`).
 - **Quote vs. Semantic Divergence**: 5 tasks had verbatim matched quotes yet were labeled `BACKGROUND` rather than `DIRECT` by at least one judge. Unblinded joint `DIRECT SUPPORTED` counts were identical across arms (`4/12` full vs `4/12` no_verifier).
 
-### 3. Hardened v2 Blind Evaluation (`n=36` Independent Tasks — `PARTIAL`: Judge A `MEASURED`, Judge B `NOT_RUN`)
+### 3. Hardened v2 Dual-LLM Blind Evaluation (`n=36` Strictly Disjoint Tasks — `MEASURED`, `MODEL_ASSISTED`)
 
-After fixing the v1 `UNSUPPORTED` empty-quote censoring defect in `evidence_review/hardened_judge.py` (while leaving v1 `contracts.py` untouched for backward audit compatibility), we ran Judge A (`gemini-3.5-flash-lite`, `response_json_schema`) on **36 strictly disjoint blinded tasks** (`audit/v2_judge_a_gemini_36.json`):
+After fixing the v1 `UNSUPPORTED` empty-quote censoring defect in `evidence_review/hardened_judge.py` (while leaving v1 `contracts.py` untouched for backward audit compatibility), we ran **both** Judge A (`gemini-3.5-flash-lite`) and Judge B (`Qwen/Qwen2.5-7B-Instruct@a09a3545`, Colab L4 BF16) on **36 strictly disjoint blinded tasks** (`10` pairs, zero overlap with `pilot.json` and v1 `blind24`; merged redacted report in [audit/multi_llm_blind_eval_v2_36.json](./audit/multi_llm_blind_eval_v2_36.json)):
 
-- **Judge A First-Pass Valid Coverage**: **`36/36` (`100.0%`)** (vs. `14/24 = 58.3%` in v1) · **Retry-Assisted Coverage**: `36/36` (`100.0%`, `0` retries triggered, `+$0.000000`, `0` remaining failures).
-- **Judge A Label & Scope Distribution (`n=36`)**: `33 SUPPORTED`, **`2 UNSUPPORTED`** (`1 NO_SUPPORTING_QUOTE`, `1 CONTEXTUAL_QUOTE_MATCH`), **`1 CONTRADICTED`**, `0 INDETERMINATE`; scopes: `18 DIRECT`, `16 BACKGROUND`, `1 NARROWER`, `1 UNCLEAR`.
-- **Telemetry**: `returned_model_versions: ["gemini-3.5-flash-lite"]`, `29,587` tokens (`27,340 in + 2,247 out`), P50 `1,268.8 ms`, P95 `2,305.1 ms`, estimated cost `$0.003633` (`ESTIMATED`).
-- **Judge B (`Qwen/Qwen2.5-7B-Instruct`, Colab L4)**: **`NOT_RUN`** (self-contained notebook [notebooks/04_orphancure_qwen_judge_v2.ipynb](./notebooks/04_orphancure_qwen_judge_v2.ipynb) and merge script `scripts/finalize_v2_blind_eval.py` ready; awaiting next Colab L4 session).
+| Judge (`n=36` independent tasks) | First-Pass Valid | Retry-Assisted Valid (max 1) | Labels (`SUP` / `UNSUP` / `CON` / `IND`) | Remaining Technical Failures | Latency P50 / Resource |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| Judge A: `gemini-3.5-flash-lite` | **36/36 (100.0%)** | 36/36 (100.0%, `0` retries) | `33 / 2 / 1 / 0` | `0` (`0 MISSING_QUOTE`) | `1,268.8 ms` · `$0.003633` |
+| Judge B: `Qwen/Qwen2.5-7B-Instruct` (L4 BF16) | **23/36 (63.9%)** | 23/36 (63.9%, `0/13` recovered) | `20 / 3 / 0 / 0` | `7 INVALID_JSON`, `6 QUOTE_MISMATCH` (`0 MISSING_QUOTE`) | `3,919.0 ms` · `14,767.2 MB VRAM` |
+
+- **Elimination of `MISSING_QUOTE` Censoring**: Both judges dropped to **`0/36` `MISSING_QUOTE`** (down from `9/24` and `11/24` in v1), expanding **jointly evaluable coverage from `41.7%` (`10/24`) to `63.9%` (`23/36`)** (pair-clustered 95% CI `[46.9%, 83.3%]`).
+- **Dual-Judge Agreement on Jointly Evaluable Subset (`n=23/36`, `10` pair clusters)**:
+  - **Raw Label Agreement**: **`78.3%` (`18/23`)** (95% CI `[56.5%, 96.0%]`), **Label Cohen's κ = `+0.0650`** (`p_e = 0.7675`, 95% CI `[-0.1619, +0.3030]` — no longer degenerate `null`).
+  - **Raw `(Label, Scope)` Agreement**: **`52.2%` (`12/23`)** (95% CI `[30.0%, 71.4%]`), **`(Label, Scope)` Cohen's κ = `+0.2792`** (`p_e = 0.3365`, 95% CI **`[+0.0751, +0.5140]`**, statistically above chance).
+  - **Disagreement Queue**: `11` disagreements surfaced for optional human spot-checking ([app/ui/spot_check.py](./app/ui/spot_check.py)); post-hoc unblinding again showed identical arm counts (**`3/18` vs `3/18`** joint `DIRECT SUPPORTED`, **`9/18` vs `9/18`** joint `SUPPORTED`).
+- **Honest Finding on Greedy Retry**: Under deterministic greedy decoding (`do_sample=False`), max-1 text-feedback format-repair retry on `Qwen2.5-7B-Instruct` recovered **`0/13`** technical failures (`12,093` additional retry tokens) — demonstrating that grammar-constrained JSON decoding is needed rather than plain-text retry prompts.
 
 ---
 
@@ -108,7 +115,7 @@ Optional local UIs:
 
 ## Roadmap
 
-- Complete Colab L4 execution of Judge B (`04_orphancure_qwen_judge_v2.ipynb`) on the 36-task v2 split and publish the merged 4×4 confusion matrix and pair-clustered CIs.
+- Add grammar-constrained JSON decoding (e.g., Outlines / vLLM structured outputs) for open-source Judge B to eliminate the `7/36` `INVALID_JSON` failures.
 - Sync updated static explorer bundle to Firebase Hosting (`orphancure-ai.web.app`).
 
 ## References and licenses
