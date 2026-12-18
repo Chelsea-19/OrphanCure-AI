@@ -118,7 +118,7 @@ def review_with_gemini(tasks, model, limit, *, max_cost_usd: float = 0.25, use_g
                             temperature=0.0,
                             max_output_tokens=1024,
                             response_mime_type="application/json",
-                            response_schema=Judgment.model_json_schema(),
+                            response_json_schema=Judgment.model_json_schema(),
                         ),
                     )
                     raw_text = response.text

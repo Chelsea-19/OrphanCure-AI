@@ -1,0 +1,71 @@
+{
+  "evaluation_mode": "MODEL_ASSISTED_SINGLE_JUDGE_STABILITY",
+  "human_expert_validation": false,
+  "disclaimer": "Model-assisted evaluation using independent LLMs (e.g., Gemini + open-source Qwen) paired with deterministic quote verification. This is NOT human expert validation.",
+  "n_runs": 2,
+  "n_tasks": 6,
+  "fully_recorded_across_all_runs": 4,
+  "exact_stability_rate": 0.6667,
+  "unstable_task_ids": [
+    "c8e7b9d56b",
+    "c9522be847"
+  ],
+  "run1_vs_run2_label_kappa": {
+    "n_joint": 4,
+    "observed_agreement": 1.0,
+    "expected_agreement": 1.0,
+    "kappa": null,
+    "status": "degenerate_single_category_expected_agreement_1"
+  },
+  "run1_vs_run2_label_scope_kappa": {
+    "n_joint": 4,
+    "observed_agreement": 1.0,
+    "expected_agreement": 0.625,
+    "kappa": 1.0,
+    "status": "ok"
+  },
+  "per_run_summaries": [
+    {
+      "judge": "gemini/gemini-3.5-flash-lite",
+      "n_total": 6,
+      "n_recorded": 5,
+      "n_unrecorded": 1,
+      "evidence_coverage": 0.8333,
+      "abstention_rate_within_recorded": 0.0,
+      "overall_non_definitive_rate": 0.1667,
+      "supported_rate_within_recorded": 1.0,
+      "statuses": {
+        "RECORDED": 5,
+        "QUOTE_MISMATCH": 1
+      },
+      "labels": {
+        "SUPPORTED": 5
+      },
+      "scopes": {
+        "DIRECT": 4,
+        "BACKGROUND": 1
+      }
+    },
+    {
+      "judge": "gemini/gemini-3.5-flash-lite",
+      "n_total": 6,
+      "n_recorded": 4,
+      "n_unrecorded": 2,
+      "evidence_coverage": 0.6667,
+      "abstention_rate_within_recorded": 0.0,
+      "overall_non_definitive_rate": 0.3333,
+      "supported_rate_within_recorded": 1.0,
+      "statuses": {
+        "RECORDED": 4,
+        "MISSING_REVIEW": 2
+      },
+      "labels": {
+        "SUPPORTED": 4
+      },
+      "scopes": {
+        "DIRECT": 3,
+        "BACKGROUND": 1
+      }
+    }
+  ]
+}
