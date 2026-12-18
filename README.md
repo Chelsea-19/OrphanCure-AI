@@ -39,7 +39,20 @@ An [AI review pilot](audit/pilot.json) examined the first cited abstract for six
 - [Controlled ablation & uncertainty](app/evaluation/controlled_ablation.py) forks identical frozen drafts for citation-check ablation separately from end-to-end retry experiments, generates arm-masked dual-reviewer packets with disagreement queues, and computes pair-clustered bootstrap 95% CIs ([heldout_stats.py](app/evaluation/heldout_stats.py)).
 - [LLM provider telemetry](app/services/llm_provider.py) records requested and returned model versions, enforces explicit call/cost budgets and timeouts, categorizes failures, and forbids silent fallback to substitute models by default.
 
-The table describes the archived system. On the frozen 50-pair snapshot, pair-clustered bootstrap (1,000 resamples across the 41 joint completions) gives a paired accuracy difference (`full - no_verifier`) of `+0.0244` (95% CI `[-0.0732, +0.1220]`), confirming the historical sample cannot establish a significant gain. Live Gemini re-evaluation remains unrun without explicit credentials (`GEMINI_API_KEY`).
+The table describes the archived system. On the frozen 50-pair snapshot, pair-clustered bootstrap (1,000 resamples across the 41 joint completions) gives a paired accuracy difference (`full - no_verifier`) of `+0.0244` (95% CI `[-0.0732, +0.1220]`), confirming the historical sample cannot establish a significant gain.
+
+### Model-Assisted Multi-LLM Blind Evaluation (24 Held-Out Tasks)
+
+To test quote-matching vs semantic support without relying on a single judge, we sampled 24 blinded claim–PMID tasks (12 pairs × 2 arms, excluding all 6 `pilot.json` tasks) paired with freshly frozen NCBI E-utilities abstracts (`frozen50_v1-62150e74602c`, stored privately in gitignored `private_cache/`) and ran two independent model families (**model-assisted evaluation — not human expert validation**; redacted summary in [audit/multi_llm_blind_eval_24.json](audit/multi_llm_blind_eval_24.json)):
+
+| Judge / Check | Evidence Coverage | RECORDED | Non-Grounded (`MISSING_QUOTE` / `QUOTE_MISMATCH`) | Latency P50 / Cost |
+|---|---:|---:|---:|---|
+| Deterministic quote match | 24 / 24 abstracts | 20 / 24 matched | 4 mismatch | Local (<1 ms) |
+| Judge A: `gemini-3.5-flash-lite` | 58.3% (14 / 24) | 12 DIRECT, 2 BACKGROUND | 9 / 1 | 2,656 ms · $0.00172 |
+| Judge B: `Qwen/Qwen2.5-7B-Instruct` (Colab L4) | 50.0% (12 / 24) | 9 DIRECT, 3 BACKGROUND | 11 / 1 | 2,976 ms · 14.68 GB VRAM |
+
+- **Joint agreement (n=10 jointly recorded)**: raw `(label, scope)` agreement is `80.0%` (2 `DIRECT` vs `BACKGROUND` disagreements), while chance-corrected **Cohen's Kappa = `-0.1111`** (`p_e = 0.82`), showing why high-prevalence tasks require disagreement spot-checking rather than raw percent agreement alone.
+- **Quote vs semantic divergence**: 5 tasks had verbatim abstract quotes yet were flagged as non-direct (`BACKGROUND`) by at least one judge; post-hoc unblinding showed identical joint `DIRECT SUPPORTED` counts across both arms (`4/12` full vs `4/12` no_verifier).
 
 ## Reproduce
 

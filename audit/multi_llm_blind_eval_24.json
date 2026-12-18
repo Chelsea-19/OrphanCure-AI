@@ -1,0 +1,267 @@
+{
+  "evaluation_mode": "MODEL_ASSISTED_MULTI_LLM_BLIND_EVALUATION",
+  "human_expert_validation": false,
+  "disclaimer": "Model-assisted evaluation using independent LLMs (e.g., Gemini + open-source Qwen) paired with deterministic quote verification. This is NOT human expert validation.",
+  "judge_a": {
+    "judge": "gemini/gemini-3.5-flash-lite",
+    "n_total": 24,
+    "n_recorded": 14,
+    "n_unrecorded": 10,
+    "evidence_coverage": 0.5833,
+    "abstention_rate_within_recorded": 0.0,
+    "overall_non_definitive_rate": 0.4167,
+    "supported_rate_within_recorded": 1.0,
+    "statuses": {
+      "MISSING_QUOTE": 9,
+      "RECORDED": 14,
+      "QUOTE_MISMATCH": 1
+    },
+    "labels": {
+      "SUPPORTED": 14
+    },
+    "scopes": {
+      "DIRECT": 12,
+      "BACKGROUND": 2
+    }
+  },
+  "judge_b": {
+    "judge": "qwen/Qwen/Qwen2.5-7B-Instruct",
+    "n_total": 24,
+    "n_recorded": 12,
+    "n_unrecorded": 12,
+    "evidence_coverage": 0.5,
+    "abstention_rate_within_recorded": 0.0,
+    "overall_non_definitive_rate": 0.5,
+    "supported_rate_within_recorded": 1.0,
+    "statuses": {
+      "MISSING_QUOTE": 11,
+      "RECORDED": 12,
+      "QUOTE_MISMATCH": 1
+    },
+    "labels": {
+      "SUPPORTED": 12
+    },
+    "scopes": {
+      "DIRECT": 9,
+      "BACKGROUND": 3
+    }
+  },
+  "joint_evidence_coverage": 0.4167,
+  "comparison": {
+    "n_total": 24,
+    "n_joint": 10,
+    "unpaired_ids": [
+      "02aa82b3edc4",
+      "0807ad061dbe",
+      "12c98b25cd3f",
+      "2cd2d7a6a2ef",
+      "4052dc7068f6",
+      "567d2897d42b",
+      "57b530a1b82e",
+      "5b6d908b484b",
+      "738b8e4a9a34",
+      "74213953ed10",
+      "857239770f43",
+      "b37ba98cf4fe",
+      "d649955885f6",
+      "fddba76d58ba"
+    ],
+    "disagreement_ids": [
+      "2137a6360440",
+      "6ccac2cfab2d"
+    ],
+    "label_scope_agreement": 0.8
+  },
+  "label_cohens_kappa": {
+    "n_joint": 10,
+    "observed_agreement": 1.0,
+    "expected_agreement": 1.0,
+    "kappa": null,
+    "status": "degenerate_single_category_expected_agreement_1"
+  },
+  "label_scope_cohens_kappa": {
+    "n_joint": 10,
+    "observed_agreement": 0.8,
+    "expected_agreement": 0.82,
+    "kappa": -0.1111,
+    "status": "ok"
+  },
+  "quote_vs_semantic_divergence_count": 5,
+  "quote_vs_semantic_divergence": [
+    {
+      "task_id": "12c98b25cd3f",
+      "quote_matched": true,
+      "judge_a": {
+        "label": null,
+        "scope": null
+      },
+      "judge_b": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND"
+      }
+    },
+    {
+      "task_id": "2137a6360440",
+      "quote_matched": true,
+      "judge_a": {
+        "label": "SUPPORTED",
+        "scope": "DIRECT"
+      },
+      "judge_b": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND"
+      }
+    },
+    {
+      "task_id": "57b530a1b82e",
+      "quote_matched": true,
+      "judge_a": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND"
+      },
+      "judge_b": {
+        "label": null,
+        "scope": null
+      }
+    },
+    {
+      "task_id": "6ccac2cfab2d",
+      "quote_matched": true,
+      "judge_a": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND"
+      },
+      "judge_b": {
+        "label": "SUPPORTED",
+        "scope": "DIRECT"
+      }
+    },
+    {
+      "task_id": "857239770f43",
+      "quote_matched": true,
+      "judge_a": {
+        "label": null,
+        "scope": null
+      },
+      "judge_b": {
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND"
+      }
+    }
+  ],
+  "disagreement_queue": [
+    {
+      "task_id": "2137a6360440",
+      "fingerprint": "386e8ad99cfa6085cdd339fd4ab3b0f41a4a59f94c9520c9f75b07796aceb62e",
+      "judge_a": {
+        "id": "gemini/gemini-3.5-flash-lite",
+        "label": "SUPPORTED",
+        "scope": "DIRECT",
+        "span": [
+          400,
+          553
+        ]
+      },
+      "judge_b": {
+        "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND",
+        "span": [
+          302,
+          398
+        ]
+      },
+      "label_disagreed": false,
+      "scope_disagreed": true,
+      "spot_check_status": "PENDING",
+      "deterministic_citation": {
+        "quote_matched": true,
+        "span": [
+          400,
+          553
+        ],
+        "status": "QUOTE_MATCHED"
+      }
+    },
+    {
+      "task_id": "6ccac2cfab2d",
+      "fingerprint": "1f234ef0b9ae3fa66a685dd1814609ba66d8052e5b581bde5a71df161123d4c4",
+      "judge_a": {
+        "id": "gemini/gemini-3.5-flash-lite",
+        "label": "SUPPORTED",
+        "scope": "BACKGROUND",
+        "span": [
+          11,
+          196
+        ]
+      },
+      "judge_b": {
+        "id": "qwen/Qwen/Qwen2.5-7B-Instruct",
+        "label": "SUPPORTED",
+        "scope": "DIRECT",
+        "span": [
+          11,
+          196
+        ]
+      },
+      "label_disagreed": false,
+      "scope_disagreed": true,
+      "spot_check_status": "PENDING",
+      "deterministic_citation": {
+        "quote_matched": true,
+        "span": [
+          11,
+          196
+        ],
+        "status": "QUOTE_MATCHED"
+      }
+    }
+  ],
+  "judge_a_telemetry": {
+    "requested_model": "gemini-3.5-flash-lite",
+    "returned_model_versions": [
+      "gemini-3.5-flash-lite"
+    ],
+    "api_mode": "generate_content",
+    "calls_made": 31,
+    "budget_stopped": 0,
+    "failure_count": 0,
+    "failure_rate": 0.0,
+    "input_tokens": 12770,
+    "output_tokens": 1101,
+    "total_tokens": 13871,
+    "latency_p50_ms": 2656.04,
+    "latency_p95_ms": 5614.72,
+    "estimated_cost_usd": 0.001719,
+    "max_cost_usd": 0.05
+  },
+  "judge_b_telemetry": {
+    "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "latency_p50_ms": 2975.96,
+    "latency_p95_ms": 6724.99,
+    "peak_vram_mb": 14683.6
+  },
+  "post_hoc_arm_summary": {
+    "full": {
+      "n": 12,
+      "det_quote_matched": 10,
+      "judge_a_recorded": 7,
+      "judge_b_recorded": 6,
+      "both_direct_supported": 4
+    },
+    "no_verifier": {
+      "n": 12,
+      "det_quote_matched": 10,
+      "judge_a_recorded": 7,
+      "judge_b_recorded": 6,
+      "both_direct_supported": 4
+    }
+  },
+  "sample_info": {
+    "n_tasks": 24,
+    "n_pairs": 12,
+    "sample_seed": 2026,
+    "excluded_pilot_tasks": 6,
+    "pubmed_snapshot_version": "frozen50_v1-62150e74602c"
+  }
+}
