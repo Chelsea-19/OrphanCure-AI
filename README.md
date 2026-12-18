@@ -2,9 +2,13 @@
 
 **Biomedical evidence RAG & blind Multi-LLM citation audit platform** linking drug-repurposing claims to Open Targets and PubMed records—separating verbatim quote matching, abstract semantic support, and repoDB proxy agreement, backed by a frozen 50-pair audit, a local rate-limited NCBI E-utilities cache (`129/130` abstracts resolved), and a hardened 10-category judge reliability suite.
 
-[Live Evidence Explorer (Firebase)](https://orphancure-ai.web.app/) · [GitHub Pages Mirror](https://chelsea-19.github.io/OrphanCure-AI/) · [Judge Reliability Audit](./docs/judge_reliability_audit.md) · [Evaluation Protocol](./docs/audit.md) · [![CI](https://github.com/Chelsea-19/OrphanCure-AI/actions/workflows/verify.yml/badge.svg)](https://github.com/Chelsea-19/OrphanCure-AI/actions)
+[Live Gemini review (invite only)](https://orphancure-lywqa2qzfa-as.a.run.app/) · [Public Evidence Explorer (Firebase)](https://orphancure-ai.web.app/) · [GitHub Pages Mirror](https://chelsea-19.github.io/OrphanCure-AI/) · [Judge Reliability Audit](./docs/judge_reliability_audit.md) · [Evaluation Protocol](./docs/audit.md) · [![CI](https://github.com/Chelsea-19/OrphanCure-AI/actions/workflows/verify.yml/badge.svg)](https://github.com/Chelsea-19/OrphanCure-AI/actions)
 
 ---
+
+## Try a live review
+
+Select one of six claims from the frozen audit and a linked PMID. The [Cloud Run agent](https://orphancure-lywqa2qzfa-as.a.run.app/) retrieves an open abstract from Europe PMC, checks identity and license, requests a fresh Gemini judgment, and checks scope and verbatim spans with the v2 validator. It may retry once for a repairable error. A quotation match establishes wording only. This single-model demonstration does not update the frozen benchmark. [Runtime and access](live/README.md)
 
 ## Why this problem matters
 

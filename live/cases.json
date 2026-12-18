@@ -1,0 +1,58 @@
+{
+  "CLM-73d5b3": {
+    "statement": "Progesterone inhibits uterine contractions and maintains pregnancy, thus preventing premature birth.",
+    "drug": "Progesterone",
+    "disease": "Premature Birth",
+    "pmids": [
+      "39012912",
+      "41576138"
+    ],
+    "pair": "repodb_04246cb3a1c31ef7"
+  },
+  "CLM-9e3f92": {
+    "statement": "Cisplatin is a chemotherapy agent used in non-small cell lung carcinoma.",
+    "drug": "Cisplatin",
+    "disease": "Non-Small Cell Lung Carcinoma",
+    "pmids": [
+      "35346827"
+    ],
+    "pair": "repodb_3ab2a1d014ffd529"
+  },
+  "CLM-57d78a": {
+    "statement": "ALA-PDT may activate the local immune response, specifically increasing CD8+ T cell infiltration.",
+    "drug": "Aminolevulinic acid",
+    "disease": "Cervical Intraepithelial Neoplasia",
+    "pmids": [
+      "37928525"
+    ],
+    "pair": "repodb_31348d54f6f4cd74"
+  },
+  "CLM-08f823": {
+    "statement": "Radium-223 dichloride induces clustered DNA damage and inhibits cell survival in prostate cancer cell lines.",
+    "drug": "Radium Ra 223 Dichloride",
+    "disease": "Malignant neoplasm of prostate",
+    "pmids": [
+      "36126563"
+    ],
+    "pair": "repodb_0f3a4d1dcb0d3feb"
+  },
+  "CLM-024f5b": {
+    "statement": "Radium-223 dichloride improves survival in patients with bone-metastatic castration-resistant prostate cancer.",
+    "drug": "Radium Ra 223 Dichloride",
+    "disease": "Malignant neoplasm of prostate",
+    "pmids": [
+      "36156455"
+    ],
+    "pair": "repodb_0f3a4d1dcb0d3feb"
+  },
+  "CLM-110c1b": {
+    "statement": "Melphalan demonstrates efficacy in ovarian cancer, especially in BRCA-deficient or platinum-resistant subtypes.",
+    "drug": "Melphalan",
+    "disease": "Malignant neoplasm of ovary",
+    "pmids": [
+      "34367999",
+      "29729664"
+    ],
+    "pair": "repodb_21e452ae84c99058"
+  }
+}
