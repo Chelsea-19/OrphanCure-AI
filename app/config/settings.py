@@ -22,6 +22,25 @@ if _ENV_FILE.exists():
 # Settings dataclass — single source of truth for all config
 # ------------------------------------------------------------------
 
+# Model lifecycle audit registry (advisory; never silently substitutes models)
+DEPRECATED_OR_RESTRICTED_MODELS: dict[str, str] = {
+    "gemini-1.5-flash": "deprecated",
+    "gemini-1.5-pro": "deprecated",
+    "gemini-2.0-flash": "deprecated_or_restricted",
+    "gemini-2.5-flash-lite": "historical_access_restrictions_verify_account",
+}
+
+
+def assess_model_lifecycle(model_name: str) -> dict[str, str]:
+    normalized = model_name.removeprefix("models/").strip()
+    status = DEPRECATED_OR_RESTRICTED_MODELS.get(normalized, "verify_account_availability")
+    return {
+        "model": normalized,
+        "lifecycle_status": status,
+        "silent_substitution_allowed": "false",
+    }
+
+
 @dataclass(frozen=True)
 class Settings:
     """Immutable application settings loaded from environment."""
@@ -30,6 +49,11 @@ class Settings:
     gemini_api_key: str = ""
     default_model: str = "gemini-2.5-flash-lite"
     fallback_model: str = "gemini-2.5-flash"
+    allow_fallback_model: bool = False
+    llm_timeout_seconds: float = 30.0
+    llm_max_calls: int = 100
+    llm_max_cost_usd: float = 1.0
+    llm_estimated_cost_per_call_usd: float = 0.001
 
     # Quality gate
     quality_threshold: float = 0.70
@@ -74,6 +98,11 @@ def load_settings() -> Settings:
         gemini_api_key=_get_secret("GEMINI_API_KEY"),
         default_model=_get_secret("ORPHANCURE_DEFAULT_MODEL", "gemini-2.5-flash-lite"),
         fallback_model=_get_secret("ORPHANCURE_FALLBACK_MODEL", "gemini-2.5-flash"),
+        allow_fallback_model=_bool(_get_secret("ORPHANCURE_ALLOW_FALLBACK_MODEL", "false")),
+        llm_timeout_seconds=float(_get_secret("ORPHANCURE_LLM_TIMEOUT_SECONDS", "30.0")),
+        llm_max_calls=int(_get_secret("ORPHANCURE_LLM_MAX_CALLS", "100")),
+        llm_max_cost_usd=float(_get_secret("ORPHANCURE_LLM_MAX_COST_USD", "1.0")),
+        llm_estimated_cost_per_call_usd=float(_get_secret("ORPHANCURE_LLM_COST_PER_CALL_USD", "0.001")),
         quality_threshold=float(_get_secret("ORPHANCURE_QUALITY_THRESHOLD", "0.70")),
         max_reruns=int(_get_secret("ORPHANCURE_MAX_RERUNS", "2")),
         pubmed_max_fetch=int(_get_secret("ORPHANCURE_PUBMED_MAX_FETCH", "20")),

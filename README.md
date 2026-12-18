@@ -33,8 +33,11 @@ An [AI review pilot](audit/pilot.json) examined the first cited abstract for six
 - [Quality gate](app/orchestrator/quality_gate.py) scores the draft, schedules bounded retries and refreshes synthesis after retrieval changes. Future bypass runs retain the gate and skip the quote check.
 - [Evidence verifier](app/verification/evidence_verifier.py) checks PMIDs and snippets without mutating draft claims. Missing trace evidence triggers abstention in the checked arm.
 - [Evaluation](app/evaluation/claim_metrics.py) separates trace status, citation coverage and explicit support labels. [Replay](app/evaluation/replay.py) validates identities, tracks missingness and computes paired results from the original reports.
+- [Independent evidence review](evidence_review/contracts.py) binds each claim + PMID + abstract snapshot via SHA-256 fingerprint, verifies verbatim quotes and evidence scope (`DIRECT` / `BACKGROUND` / `NARROWER` / `UNCLEAR`), computes dual-reviewer agreement, and supports verified report comparison (`--compare-reports`) plus opt-in stateless Gemini Interactions review (`store=False`).
+- [Controlled ablation & uncertainty](app/evaluation/controlled_ablation.py) forks identical frozen drafts for citation-check ablation separately from end-to-end retry experiments, generates arm-masked dual-reviewer packets with disagreement queues, and computes pair-clustered bootstrap 95% CIs ([heldout_stats.py](app/evaluation/heldout_stats.py)).
+- [LLM provider telemetry](app/services/llm_provider.py) records requested and returned model versions, enforces explicit call/cost budgets and timeouts, categorizes failures, and forbids silent fallback to substitute models by default.
 
-The table describes the archived system. The revised pipeline has regression tests and has yet to generate a new paired benchmark.
+The table describes the archived system. On the frozen 50-pair snapshot, pair-clustered bootstrap (1,000 resamples across the 41 joint completions) gives a paired accuracy difference (`full - no_verifier`) of `+0.0244` (95% CI `[-0.0732, +0.1220]`), confirming the historical sample cannot establish a significant gain. Live Gemini re-evaluation remains unrun without explicit credentials (`GEMINI_API_KEY`).
 
 ## Reproduce
 
@@ -42,6 +45,8 @@ Python 3.11, no API calls or dependencies required for replay. Run from the repo
 
 ```sh
 python -m scripts.build_audit
+python -m evidence_review --packet audit/blind.json
+python -m app.evaluation.heldout_stats
 python -m http.server 8080 --directory build/site
 ```
 
