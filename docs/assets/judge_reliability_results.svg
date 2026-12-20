@@ -1,32 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-label="OrphanCure-AI Judge Reliability Audit v1 vs v2">
-  <rect width="920" height="390" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="26" y="34" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="700">OrphanCure-AI · Judge Valid Coverage Audit (v1 n=24 vs Hardened v2 n=36)</text>
-  <text x="26" y="54" fill="#94a3b8" font-family="sans-serif" font-size="11.5">MODEL-ASSISTED EVALUATION (human_expert_validation=false) · Eliminating v1 UNSUPPORTED empty-quote censoring</text>
-  <text x="26" y="103" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Judge A (Gemini 3.5, n=24)</text>
-  <text x="26" y="119" fill="#94a3b8" font-family="monospace" font-size="10">9 MISSING_QUOTE, 1 QUOTE_MISMATCH</text>
-  <rect x="270" y="92" width="340" height="20" rx="4" fill="#1e293b"/>
-  <rect x="270" y="92" width="198.3" height="20" rx="4" fill="#64748b"/>
-  <text x="620" y="107" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">14/24 (58.3%)</text>
-  <text x="26" y="157" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Judge B (Qwen2.5-7B, n=24)</text>
-  <text x="26" y="173" fill="#94a3b8" font-family="monospace" font-size="10">11 MISSING_QUOTE, 1 QUOTE_MISMATCH</text>
-  <rect x="270" y="146" width="340" height="20" rx="4" fill="#1e293b"/>
-  <rect x="270" y="146" width="170.0" height="20" rx="4" fill="#64748b"/>
-  <text x="620" y="161" fill="#64748b" font-family="monospace" font-size="12" font-weight="700">12/24 (50.0%)</text>
-  <text x="26" y="211" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v1 Joint Evaluable (n=24)</text>
-  <text x="26" y="227" fill="#94a3b8" font-family="monospace" font-size="10">8/10 agree on joint; Cohen's k = -0.1111</text>
-  <rect x="270" y="200" width="340" height="20" rx="4" fill="#1e293b"/>
-  <rect x="270" y="200" width="141.7" height="20" rx="4" fill="#f59e0b"/>
-  <text x="620" y="215" fill="#f59e0b" font-family="monospace" font-size="12" font-weight="700">10/24 (41.7%)</text>
-  <text x="26" y="265" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v2 Judge A First-Pass (n=36)</text>
-  <text x="26" y="281" fill="#94a3b8" font-family="monospace" font-size="10">0 retries; SUP=33, UNSUP=2, CON=1</text>
-  <rect x="270" y="254" width="340" height="20" rx="4" fill="#1e293b"/>
-  <rect x="270" y="254" width="340.0" height="20" rx="4" fill="#38bdf8"/>
-  <text x="620" y="269" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">36/36 (100.0%)</text>
-  <text x="26" y="319" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="600">v2 Judge B Qwen2.5-7B (n=36)</text>
-  <text x="26" y="335" fill="#94a3b8" font-family="monospace" font-size="10">0 MISSING_QUOTE; 7 INVALID_JSON, 6 QUOTE_MISMATCH (retry 0/13); joint k=+0.28</text>
-  <rect x="270" y="308" width="340" height="20" rx="4" fill="#1e293b"/>
-  <rect x="270" y="308" width="217.2" height="20" rx="4" fill="#34d399"/>
-  <text x="620" y="323" fill="#34d399" font-family="monospace" font-size="12" font-weight="700">23/36 (63.9%)</text>
-  <text x="26" y="360" fill="#cbd5e1" font-family="sans-serif" font-size="11">v2 Judge A scopes (n=36): DIRECT=18, BACKGROUND=16, NARROWER=1, UNCLEAR=1 · Cost=$0.003633</text>
-  <text x="26" y="378" fill="#64748b" font-family="monospace" font-size="10">Generated deterministically from audit/multi_llm_blind_eval_24.json and audit/v2_judge_a_gemini_36.json</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 500" width="1140" height="500" role="img" aria-label="OrphanCure-AI Judge Reliability Audit v1 vs v2">
+  <defs>
+    <style>
+      .bio-h { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; fill: #1B4332; }
+      .bio-b { font-family: "Segoe UI", sans-serif; fill: #1F2937; }
+      .bio-m { font-family: "Segoe UI", sans-serif; fill: #4B5563; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="1136" height="496" rx="10" fill="#FFFFFF" stroke="#D4CFC4" stroke-width="1.5"/>
+  <line x1="28" y1="12" x2="1112" y2="12" stroke="#1B4332" stroke-width="3"/>
+  <line x1="28" y1="18" x2="1112" y2="18" stroke="#1B4332" stroke-width="1"/>
+  <text x="28" y="44" class="bio-h" font-size="18" font-weight="700">OrphanCure-AI: Judge Reliability &amp; Failure Decomposition (v1 n=24 vs Hardened v2 n=36)</text>
+  <text x="28" y="63" class="bio-m" font-size="11">MODEL-ASSISTED EVALUATION (human_expert_validation=false) | Hardened v2 (n=36) eliminates v1 (n=24) MISSING_QUOTE censoring</text>
+  <rect x="28" y="80" width="620" height="376" rx="8" fill="#FBF9F5" stroke="#E2DDD2" stroke-width="1.2"/>
+  <text x="44" y="104" class="bio-h" font-size="13.5" font-weight="700">A. 100% Stacked Outcome &amp; Failure Decomposition</text>
+  <line x1="236.0" y1="128" x2="236.0" y2="394" stroke="#EBE6DC" stroke-width="1"/>
+  <text x="236.0" y="123" text-anchor="middle" class="mono" font-size="9" fill="#6B7280">0%</text>
+  <line x1="314.0" y1="128" x2="314.0" y2="394" stroke="#EBE6DC" stroke-width="1"/>
+  <text x="314.0" y="123" text-anchor="middle" class="mono" font-size="9" fill="#6B7280">25%</text>
+  <line x1="392.0" y1="128" x2="392.0" y2="394" stroke="#EBE6DC" stroke-width="1"/>
+  <text x="392.0" y="123" text-anchor="middle" class="mono" font-size="9" fill="#6B7280">50%</text>
+  <line x1="470.0" y1="128" x2="470.0" y2="394" stroke="#EBE6DC" stroke-width="1"/>
+  <text x="470.0" y="123" text-anchor="middle" class="mono" font-size="9" fill="#6B7280">75%</text>
+  <line x1="548.0" y1="128" x2="548.0" y2="394" stroke="#EBE6DC" stroke-width="1"/>
+  <text x="548.0" y="123" text-anchor="middle" class="mono" font-size="9" fill="#6B7280">100%</text>
+  <text x="44" y="150" class="bio-b" font-size="11" font-weight="600">v1 Judge A (Gemini 3.5)</text>
+  <text x="44" y="164" class="mono" font-size="8.5" fill="#6B7280">n=24 | 14 valid, 9 missing, 1 mismatch</text>
+  <rect x="236.0" y="140" width="182.0" height="22" fill="#52796F" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="418.0" y="140" width="117.0" height="22" fill="#D97706" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="535.0" y="140" width="13.0" height="22" fill="#9B2226" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="556" y="155" class="mono" font-size="10" font-weight="700" fill="#374151">14/24 (58.3%)</text>
+  <text x="44" y="200" class="bio-b" font-size="11" font-weight="600">v1 Judge B (Qwen2.5-7B)</text>
+  <text x="44" y="214" class="mono" font-size="8.5" fill="#6B7280">n=24 | 12 valid, 11 missing, 1 mismatch</text>
+  <rect x="236.0" y="190" width="156.0" height="22" fill="#52796F" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="392.0" y="190" width="143.0" height="22" fill="#D97706" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="535.0" y="190" width="13.0" height="22" fill="#9B2226" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="556" y="205" class="mono" font-size="10" font-weight="700" fill="#374151">12/24 (50.0%)</text>
+  <text x="44" y="250" class="bio-b" font-size="11" font-weight="600">v1 Joint Evaluable</text>
+  <text x="44" y="264" class="mono" font-size="8.5" fill="#6B7280">n=24 | 10 paired, 14 unpaired</text>
+  <rect x="236.0" y="240" width="130.0" height="22" fill="#6B7280" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="366.0" y="240" width="182.0" height="22" fill="#E5E7EB" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="556" y="255" class="mono" font-size="10" font-weight="700" fill="#374151">10/24 (41.7%)</text>
+  <line x1="44" y1="288" x2="632" y2="288" stroke="#1B4332" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="208" y="277" width="260" height="22" rx="11" fill="#D8F3DC" stroke="#2D6A4F" stroke-width="1"/>
+  <text x="338" y="291.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#1B4332">Hardened v2 Protocol (n=36): 0 MISSING_QUOTE</text>
+  <text x="44" y="322" class="bio-b" font-size="11" font-weight="700" fill="#1B4332">v2 Judge A (Gemini 3.5)</text>
+  <text x="44" y="336" class="mono" font-size="8.5" fill="#4B5563">n=36 | 0 retries | 0 failures</text>
+  <rect x="236" y="312" width="312" height="22" rx="3" fill="#1B4332"/>
+  <text x="392.0" y="326.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FFFFFF">36/36 First-Pass Valid (0 retries)</text>
+  <text x="556" y="327" class="mono" font-size="10" font-weight="700" fill="#1B4332">36/36 (100.0%)</text>
+  <text x="44" y="372" class="bio-b" font-size="11" font-weight="600">v2 Judge B (Qwen2.5-7B)</text>
+  <text x="44" y="386" class="mono" font-size="8.5" fill="#4B5563">n=36 | 7 INVALID_JSON, 6 QUOTE_MISMATCH</text>
+  <rect x="236.0" y="362" width="199.3" height="22" fill="#2D6A4F" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="435.3" y="362" width="60.7" height="22" fill="#334173" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="496.0" y="362" width="52.0" height="22" fill="#9B2226" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="556" y="377" class="mono" font-size="10" font-weight="700" fill="#2D6A4F">23/36 (63.9%)</text>
+  <rect x="44" y="418" width="10" height="10" rx="2" fill="#2D6A4F" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="58" y="427" class="bio-m" font-size="9.5">Valid (v1/v2)</text>
+  <rect x="154.60000000000002" y="418" width="10" height="10" rx="2" fill="#D97706" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="168.60000000000002" y="427" class="bio-m" font-size="9.5">MISSING_QUOTE</text>
+  <rect x="265.20000000000005" y="418" width="10" height="10" rx="2" fill="#334173" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="279.20000000000005" y="427" class="bio-m" font-size="9.5">INVALID_JSON</text>
+  <rect x="369.6" y="418" width="10" height="10" rx="2" fill="#9B2226" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="383.6" y="427" class="bio-m" font-size="9.5">QUOTE_MISMATCH</text>
+  <rect x="486.40000000000003" y="418" width="10" height="10" rx="2" fill="#E5E7EB" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="500.40000000000003" y="427" class="bio-m" font-size="9.5">Unpaired</text>
+  <rect x="668" y="80" width="444" height="156" rx="8" fill="#FBF9F5" stroke="#E2DDD2" stroke-width="1.2"/>
+  <text x="684" y="104" class="bio-h" font-size="13.5" font-weight="700">B. v2 Judge A Verdict &amp; Evidence Scope (n=36)</text>
+  <text x="684" y="124" class="bio-b" font-size="10.5" font-weight="600">Semantic Verdict</text>
+  <rect x="684.0" y="130" width="377.7" height="16" fill="#2D6A4F" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="1061.7" y="130" width="22.9" height="16" fill="#D97706" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="1084.6" y="130" width="11.4" height="16" fill="#9B2226" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="684" y="160" class="mono" font-size="9" fill="#374151">SUPPORTED=33 | UNSUPPORTED=2 | CONTRADICTED=1</text>
+  <text x="684" y="179" class="bio-b" font-size="10.5" font-weight="600">Evidence Scope</text>
+  <rect x="684.0" y="185" width="206.0" height="16" fill="#1B4332" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="890.0" y="185" width="183.1" height="16" fill="#334173" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="1073.1" y="185" width="11.4" height="16" fill="#9A6314" stroke="#FBF9F5" stroke-width="0.8"/>
+  <rect x="1084.6" y="185" width="11.4" height="16" fill="#94A3B8" stroke="#FBF9F5" stroke-width="0.8"/>
+  <text x="684" y="214" class="mono" font-size="9" fill="#374151">DIRECT=18 | BACKGROUND=16 | NARROWER=1 | UNCLEAR=1</text>
+  <text x="684" y="229" class="mono" font-size="8.5" fill="#1B4332">44.4% (16/36) valid claims are BACKGROUND scope | Cost $0.003633</text>
+  <rect x="668" y="252" width="444" height="204" rx="8" fill="#FFFFFF" stroke="#D4CFC4" stroke-width="1.2"/>
+  <text x="684" y="274" class="bio-h" font-size="13.5" font-weight="700">C. Cluster-Bootstrap 95% CI (10 Pairs, 2,000 Boots)</text>
+  <line x1="859.5" y1="286" x2="859.5" y2="404" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="859.5" y="416" text-anchor="middle" class="mono" font-size="8.5" fill="#6B7280">0.00</text>
+  <line x1="893.9" y1="286" x2="893.9" y2="404" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="893.9" y="416" text-anchor="middle" class="mono" font-size="8.5" fill="#6B7280">0.25</text>
+  <line x1="928.3" y1="286" x2="928.3" y2="404" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="928.3" y="416" text-anchor="middle" class="mono" font-size="8.5" fill="#6B7280">0.50</text>
+  <line x1="962.7" y1="286" x2="962.7" y2="404" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="962.7" y="416" text-anchor="middle" class="mono" font-size="8.5" fill="#6B7280">0.75</text>
+  <line x1="997.1" y1="286" x2="997.1" y2="404" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="997.1" y="416" text-anchor="middle" class="mono" font-size="8.5" fill="#6B7280">1.00</text>
+  <line x1="832" y1="404" x2="1004" y2="404" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="684" y="305.5" class="bio-b" font-size="10">Joint Valid Coverage</text>
+  <line x1="924.0" y1="302" x2="974.2" y2="302" stroke="#2D6A4F" stroke-width="2"/>
+  <line x1="924.0" y1="298" x2="924.0" y2="306" stroke="#2D6A4F" stroke-width="1.5"/>
+  <line x1="974.2" y1="298" x2="974.2" y2="306" stroke="#2D6A4F" stroke-width="1.5"/>
+  <rect x="943.9" y="298.5" width="7" height="7" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="1012" y="305.5" class="mono" font-size="9" font-weight="700" fill="#2D6A4F">0.64 [0.47, 0.83]</text>
+  <text x="684" y="333.5" class="bio-b" font-size="10">Raw Label Agreement</text>
+  <line x1="937.3" y1="330" x2="991.6" y2="330" stroke="#1B4332" stroke-width="2"/>
+  <line x1="937.3" y1="326" x2="937.3" y2="334" stroke="#1B4332" stroke-width="1.5"/>
+  <line x1="991.6" y1="326" x2="991.6" y2="334" stroke="#1B4332" stroke-width="1.5"/>
+  <rect x="963.7" y="326.5" width="7" height="7" fill="#1B4332" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="1012" y="333.5" class="mono" font-size="9" font-weight="700" fill="#1B4332">0.78 [0.57, 0.96]</text>
+  <text x="684" y="361.5" class="bio-b" font-size="10">Scope Agreement</text>
+  <line x1="900.8" y1="358" x2="958.9" y2="358" stroke="#334173" stroke-width="2"/>
+  <line x1="900.8" y1="354" x2="900.8" y2="362" stroke="#334173" stroke-width="1.5"/>
+  <line x1="958.9" y1="354" x2="958.9" y2="362" stroke="#334173" stroke-width="1.5"/>
+  <rect x="927.8" y="354.5" width="7" height="7" fill="#334173" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="1012" y="361.5" class="mono" font-size="9" font-weight="700" fill="#334173">0.52 [0.30, 0.72]</text>
+  <text x="684" y="389.5" class="bio-b" font-size="10">Label+Scope Kappa</text>
+  <line x1="869.9" y1="386" x2="930.2" y2="386" stroke="#9A6314" stroke-width="2"/>
+  <line x1="869.9" y1="382" x2="869.9" y2="390" stroke="#9A6314" stroke-width="1.5"/>
+  <line x1="930.2" y1="382" x2="930.2" y2="390" stroke="#9A6314" stroke-width="1.5"/>
+  <rect x="894.4" y="382.5" width="7" height="7" fill="#9A6314" stroke="#FFFFFF" stroke-width="1"/>
+  <polygon points="844.2,381 849.2,386 844.2,391 839.2,386" fill="#FFFFFF" stroke="#9B2226" stroke-width="1.5"/>
+  <text x="1012" y="389.5" class="mono" font-size="9" font-weight="700" fill="#9A6314">+0.28 [0.08, 0.51]</text>
+  <text x="684" y="444" class="bio-m" font-size="9">Hollow diamond = v1 Label+Scope Kappa (-0.11) | Error bars = cluster 95% CI</text>
+  <text x="28" y="482" class="mono" font-size="9.5" fill="#6B7280">Generated deterministically from audit/multi_llm_blind_eval_24.json, audit/v2_judge_a_gemini_36.json, and audit/multi_llm_blind_eval_v2_36.json</text>
 </svg>
