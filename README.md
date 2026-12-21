@@ -6,6 +6,21 @@
 
 ---
 
+## Offline quick check
+
+Check an offline citation judgment against an exact source snapshot using the v2 validator. Run from the repository root with Python 3.11.
+
+```sh
+python -m pip install .
+evidence-check examples/input.jsonl
+```
+
+Use licensed text. Offsets are Python indices with an exclusive end. A match verifies wording only.
+
+[Input example](examples/input.jsonl) · [Releases](https://github.com/Chelsea-19/OrphanCure-AI/releases) · [Contribute](CONTRIBUTING.md)
+
+Import `check` from `evidence_review.batch` and pass a dictionary matching the example. The command reads JSON Lines from a path or stdin. Empty input or malformed records exit 1. Inspect each result for domain failures. The wheel covers offline checks. The demo assets stay in the source repository.
+
 ## Try a live review
 
 Select one of six claims from the frozen audit and a linked PMID. The [Cloud Run agent](https://orphancure-lywqa2qzfa-as.a.run.app/) retrieves an open abstract from Europe PMC, checks identity and license, requests a fresh Gemini judgment, and checks scope and verbatim spans with the v2 validator. It may retry once for a repairable error. A quotation match establishes wording only. This single-model demonstration does not update the frozen benchmark. [Runtime and access](live/README.md)

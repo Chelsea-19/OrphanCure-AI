@@ -1,11 +1,11 @@
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "orphancure-ai"
-version = "1.0.0"
-description = "Multi-agent scientific analysis system for drug repurposing hypothesis validation"
+name = "orphancure-evidence"
+version = "1.1.0"
+description = "Offline citation validation for OrphanCure-AI"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -23,7 +23,10 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 
-dependencies = [
+dependencies = ["pydantic>=2.5,<3"]
+
+[project.optional-dependencies]
+app = [
     "streamlit>=1.30.0",
     "requests>=2.31.0",
     "pandas>=2.0.0",
@@ -33,7 +36,6 @@ dependencies = [
     "python-dotenv>=1.0.0",
 ]
 
-[project.optional-dependencies]
 dev = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
@@ -51,3 +53,12 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W"]
+
+[tool.setuptools.packages.find]
+include = ["evidence_review*"]
+
+[project.scripts]
+evidence-check = "evidence_review.batch:main"
+
+[project.urls]
+Repository = "https://github.com/Chelsea-19/OrphanCure-AI"
