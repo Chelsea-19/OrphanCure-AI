@@ -1,5 +1,7 @@
 ﻿# OrphanCure-AI
 
+[SciFact development baseline and citation checks](docs/API.md) · [Install v1.2.0](https://github.com/Chelsea-19/OrphanCure-AI/releases/download/v1.2.0/orphancure_evidence-1.2.0-py3-none-any.whl)
+
 **Biomedical evidence RAG & blind Multi-LLM citation audit platform** linking drug-repurposing claims to Open Targets and PubMed records—separating verbatim quote matching, abstract semantic support, and repoDB proxy agreement, backed by a frozen 50-pair audit, a local rate-limited NCBI E-utilities cache (`129/130` abstracts resolved), and a hardened 10-category judge reliability suite.
 
 [Live Gemini review (invite only)](https://orphancure-lywqa2qzfa-as.a.run.app/) · [Public Evidence Explorer (Firebase)](https://orphancure-ai.web.app/) · [GitHub Pages Mirror](https://chelsea-19.github.io/OrphanCure-AI/) · [Judge Reliability Audit](./docs/judge_reliability_audit.md) · [Evaluation Protocol](./docs/audit.md) · [![CI](https://github.com/Chelsea-19/OrphanCure-AI/actions/workflows/verify.yml/badge.svg)](https://github.com/Chelsea-19/OrphanCure-AI/actions)

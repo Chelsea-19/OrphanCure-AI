@@ -1,0 +1,20 @@
+{
+  "abstentions": 157,
+  "no_evidence_abstained": 83,
+  "evidence_abstained": 74,
+  "archive_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "dev_claims": 300,
+  "evidence_claims": 188,
+  "no_evidence_excluded": 112,
+  "hits_at_5": 167,
+  "gold_document_pairs": 209,
+  "rationale_top1": 99,
+  "exact_matches": 209,
+  "corrupt_rejections": 209,
+  "train_pairs": 564,
+  "evaluated_pairs": 209,
+  "same_claim_document_excluded": 0,
+  "polarity_macro_f1": 0.42,
+  "majority_macro_f1": 0.3977,
+  "polarity_balanced_accuracy": 0.4194
+}
